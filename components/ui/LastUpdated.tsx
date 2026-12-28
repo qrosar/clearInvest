@@ -22,7 +22,7 @@ export default async function LastUpdated({ path }: Props) {
   );
 
   return (
-    <p className="mt-8 text-center text-xs text-[var(--charcoal)]/35">
+    <p className="mt-8 text-center text-xs text-[var(--charcoal)]/70">
       {t('last_updated', { date: formatted })}
     </p>
   );

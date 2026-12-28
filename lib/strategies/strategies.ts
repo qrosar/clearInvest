@@ -202,8 +202,8 @@ export const STRATEGIES: Strategy[] = [
     etfs: [
       { ticker: 'CSH2', isin: 'LU1190417599', name: 'Amundi Smart Overnight Return UCITS ETF (Acc)', allocation: 100, ter: 0.10, accumulating: true },
     ],
-    historicalReturn: 0.023,
-    historicalReturnPeriod: '€STR 10/2026',
+    historicalReturn: 0.026,
+    historicalReturnPeriod: '€STR 12/2026',
     historicalReturnNote: 'data.strategies.epargne-liquide.historicalReturnNote',
     tob: 0.0012,
     color: '#5b8fa8',

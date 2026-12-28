@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -10,11 +10,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations('analyseProductsPage');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits',
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: buildAlternates(locale, '/analyse-produits'),
-  }
+  });
 }
 
 type Verdict = 'avoid' | 'avoid_conditions' | 'niche';
@@ -33,7 +34,7 @@ function ProductCard({ name, provider, link, teaser, verdict, verdictLabel, read
   const verdictStyles: Record<Verdict, string> = {
     avoid: 'bg-red-50 text-red-700 border border-red-200',
     avoid_conditions: 'bg-amber-50 text-amber-700 border border-amber-200',
-    niche: 'bg-[var(--warm-tan)]/30 text-[var(--charcoal)]/60',
+    niche: 'bg-[var(--warm-tan)]/30 text-[var(--charcoal)]/75',
   };
 
   return (
@@ -42,23 +43,23 @@ function ProductCard({ name, provider, link, teaser, verdict, verdictLabel, read
         <h3 className="font-heading text-base font-bold text-[var(--charcoal)]">
           {name}
         </h3>
-        <p className="text-xs text-[var(--charcoal)]/45">
+        <p className="text-xs text-[var(--charcoal)]/70">
           {provider}
         </p>
         {verdict && verdictLabel && (
-          <span className={`mt-2 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${verdictStyles[verdict]}`}>
+          <span className={`mt-2 inline-flex rounded px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${verdictStyles[verdict]}`}>
             {verdictLabel}
           </span>
         )}
       </div>
 
       {teaser && (
-        <p className="mt-3 text-xs leading-relaxed text-[var(--charcoal)]/65">
+        <p className="mt-3 text-xs leading-relaxed text-[var(--charcoal)]/75">
           {teaser}
         </p>
       )}
 
-      <div className="mt-4 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[var(--forest)]">
+      <div className="mt-4 flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--forest)]">
         <span>{readAnalysisLabel || "Lire l'analyse"}</span>
         <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
       </div>
@@ -88,7 +89,7 @@ function CategorySection({
             {title}
           </h2>
         </div>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--charcoal)]/60">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--charcoal)]/75">
           {subtitle}
         </p>
       </div>
@@ -107,12 +108,12 @@ interface ComingSoonProduct {
 function ComingSoonSection({ heading, products }: { heading: string; products: ComingSoonProduct[] }) {
   return (
     <div className="mb-12">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--charcoal)]/35">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--charcoal)]/70">
         {heading}
       </p>
       <div className="flex flex-wrap gap-2">
         {products.map(({ name, provider }) => (
-          <span key={name} className="rounded-full bg-[var(--warm-tan)]/20 px-3 py-1 text-xs text-[var(--charcoal)]/50">
+          <span key={name} className="rounded-full bg-[var(--warm-tan)]/20 px-3 py-1 text-xs text-[var(--charcoal)]/70">
             {provider} · {name}
           </span>
         ))}
@@ -138,7 +139,7 @@ export default async function AnalyseProduitsPage({ params }: { params: Promise<
   return (
     <>
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -328,7 +329,7 @@ export default async function AnalyseProduitsPage({ params }: { params: Promise<
           products={comingSoon}
         />
 
-        <p className="mt-20 text-center text-sm text-[var(--charcoal)]/50 italic">
+        <p className="mt-20 text-center text-sm text-[var(--charcoal)]/70 italic">
           {t.rich('note', {
             email: (chunks) => <a href="mailto:contact@clearinvest.be" className="text-[var(--forest)] hover:underline">{chunks}</a>
           })}
@@ -337,7 +338,7 @@ export default async function AnalyseProduitsPage({ params }: { params: Promise<
         <div className="mt-14 border-t border-[var(--warm-tan)]/30 pt-8 text-center">
           <Link
             href="/"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

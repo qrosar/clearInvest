@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import TerInfoIcon from './TerInfoIcon';
+import Tooltip from '@/components/ui/Tooltip';
 
 export type GeographicValue = 'global' | 'europe' | 'us' | 'china' | 'emerging';
 
@@ -40,10 +40,11 @@ function Pill({
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-pressed={active}
       className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
         active
           ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-          : 'border-[var(--warm-tan)] bg-transparent text-[var(--charcoal)]/65 hover:border-[var(--forest)]/60 hover:text-[var(--charcoal)]'
+          : 'border-[var(--warm-tan)] bg-transparent text-[var(--charcoal)]/75 hover:border-[var(--forest)]/60 hover:text-[var(--charcoal)]'
       } disabled:cursor-not-allowed disabled:opacity-40`}
     >
       {label}
@@ -99,11 +100,11 @@ export default function StrategyFilter({ filters, onChange }: Props) {
 
       {/* Row 1: Horizon */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="flex w-36 shrink-0 items-center gap-1.5 text-xs text-[var(--charcoal)]/50">
+        <span className="flex w-36 shrink-0 items-center gap-1.5 text-xs text-[var(--charcoal)]/70">
           {t('q_horizon')}
-          <TerInfoIcon text={t('horizon_tooltip')} />
+          <Tooltip text={t('horizon_tooltip')} />
         </span>
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t('q_horizon')} className="flex flex-wrap gap-2">
           <Pill label={t('horizon_short')} active={filters.horizon === 'short'} onClick={() => setHorizon('short')} />
           <Pill label={t('horizon_long')}  active={filters.horizon === 'long'}  onClick={() => setHorizon('long')} />
         </div>
@@ -111,17 +112,17 @@ export default function StrategyFilter({ filters, onChange }: Props) {
 
       {/* Row 2: ESG */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/50">{t('q_esg')}</span>
-        <div className="flex flex-wrap gap-2">
+        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/70">{t('q_esg')}</span>
+        <div role="group" aria-label={t('q_esg')} className="flex flex-wrap gap-2">
           <Pill label={t('esg_yes')}         active={filters.esg === true} onClick={() => setEsg(true)} />
-          <Pill label={t('esg_indifferent')} active={false}                onClick={() => onChange({ ...filters, esg: null })} />
+          <Pill label={t('esg_indifferent')} active={filters.esg === null} onClick={() => onChange({ ...filters, esg: null })} />
         </div>
       </div>
 
       {/* Row 3: Complexity */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/50">{t('q_complexity')}</span>
-        <div className="flex flex-wrap gap-2">
+        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/70">{t('q_complexity')}</span>
+        <div role="group" aria-label={t('q_complexity')} className="flex flex-wrap gap-2">
           <Pill label={t('complexity_simple')}       active={filters.complexity === 'simple'}       onClick={() => setComplexity('simple')} />
           <Pill label={t('complexity_intermediate')} active={filters.complexity === 'intermediate'} onClick={() => setComplexity('intermediate')} />
         </div>
@@ -129,8 +130,8 @@ export default function StrategyFilter({ filters, onChange }: Props) {
 
       {/* Row 4: Geography (multi-select) */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/50">{t('q_geographic')}</span>
-        <div className="flex flex-wrap gap-2">
+        <span className="w-36 shrink-0 text-xs text-[var(--charcoal)]/70">{t('q_geographic')}</span>
+        <div role="group" aria-label={t('q_geographic')} className="flex flex-wrap gap-2">
           <Pill label={t('geo_global')}    active={filters.geographic.includes('global')}    onClick={() => toggleGeo('global')} />
           <Pill label={t('geo_europe')}    active={filters.geographic.includes('europe')}    onClick={() => toggleGeo('europe')} />
           <Pill label={t('geo_us')}        active={filters.geographic.includes('us')}        onClick={() => toggleGeo('us')} />

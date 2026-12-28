@@ -426,3 +426,15 @@ export function formatEuro(value: number): string {
     maximumFractionDigits: 0,
   }).format(value);
 }
+
+/**
+ * Inflation assumed when restating a future amount in today's money: the ECB's
+ * 2% medium-term target. Belgian inflation can sit well away from it for years
+ * (5.15% in December 2026), so the UI always prints the rate it used.
+ */
+export const ASSUMED_INFLATION = 0.02;
+
+/** What `amount` received in `years` years would buy at today's prices. */
+export function inTodaysEuros(amount: number, years: number, inflation = ASSUMED_INFLATION): number {
+  return amount / (1 + inflation) ** years;
+}

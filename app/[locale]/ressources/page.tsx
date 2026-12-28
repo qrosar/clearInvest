@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -18,11 +18,12 @@ export async function generateMetadata({
     nl: 'Alles wat u nodig heeft om in actie te komen: eerste aankoop, belastingaangifte en woordenlijst.', 
     en: 'Everything you need to take action: first purchase, tax declaration and glossary.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/ressources',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/ressources'),
-  }
+  });
 }
 
 export default async function RessourcesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -34,7 +35,7 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
   return (
     <>
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -53,12 +54,12 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
           >
             <div className="flex items-start justify-between">
               <span className="text-3xl">🛒</span>
-              <span className="text-[var(--charcoal)]/30 transition-transform duration-200 group-hover:translate-x-1">→</span>
+              <span className="text-[var(--charcoal)]/70 transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
             <h2 className="mt-4 font-heading text-lg font-semibold text-[var(--charcoal)]">
               {t('card_premier_achat_title')}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
               {t('card_premier_achat_desc')}
             </p>
           </Link>
@@ -68,12 +69,12 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
           >
             <div className="flex items-start justify-between">
               <span className="text-3xl">📋</span>
-              <span className="text-[var(--charcoal)]/30 transition-transform duration-200 group-hover:translate-x-1">→</span>
+              <span className="text-[var(--charcoal)]/70 transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
             <h2 className="mt-4 font-heading text-lg font-semibold text-[var(--charcoal)]">
               {t('card_declarer_title')}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
               {t('card_declarer_desc')}
             </p>
           </Link>
@@ -83,12 +84,12 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
           >
             <div className="flex items-start justify-between">
               <span className="text-3xl">🏠</span>
-              <span className="text-[var(--charcoal)]/30 transition-transform duration-200 group-hover:translate-x-1">→</span>
+              <span className="text-[var(--charcoal)]/70 transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
             <h2 className="mt-4 font-heading text-lg font-semibold text-[var(--charcoal)]">
               {t('card_immo_title')}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
               {t('card_immo_desc')}
             </p>
           </Link>
@@ -98,12 +99,12 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
           >
             <div className="flex items-start justify-between">
               <span className="text-3xl">📖</span>
-              <span className="text-[var(--charcoal)]/30 transition-transform duration-200 group-hover:translate-x-1">→</span>
+              <span className="text-[var(--charcoal)]/70 transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
             <h2 className="mt-4 font-heading text-lg font-semibold text-[var(--charcoal)]">
               {t('card_glossaire_title')}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
               {t('card_glossaire_desc')}
             </p>
           </Link>
@@ -112,7 +113,7 @@ export default async function RessourcesPage({ params }: { params: Promise<{ loc
         <div className="mt-14">
           <Link
             href="/"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

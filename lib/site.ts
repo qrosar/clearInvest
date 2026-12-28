@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
 
 /**
@@ -23,22 +24,22 @@ export function absoluteUrl(locale: string, path = ''): string {
  * drift from the date the page shows. Bump the entry when you revise a page.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  '': '2026-10-13',
-  '/strategies': '2026-10-13',
-  '/calculateur': '2026-10-13',
+  '': '2026-12-28',
+  '/strategies': '2026-12-28',
+  '/calculateur': '2026-12-28',
   '/brokers': '2026-10-04',
   '/questions': '2026-10-13',
   '/comprendre': '2026-05-01',
-  '/comprendre/etf': '2026-10-13',
-  '/comprendre/fiscalite': '2026-10-13',
-  '/comprendre/produits-bancaires': '2026-10-13',
+  '/comprendre/etf': '2026-12-28',
+  '/comprendre/fiscalite': '2026-12-28',
+  '/comprendre/produits-bancaires': '2026-12-28',
   '/ressources': '2026-08-02',
   '/ressources/premier-achat': '2026-10-13',
   '/ressources/declarer-compte-etranger': '2026-10-13',
   '/ressources/immobilier-vs-etf': '2026-10-13',
   '/ressources/glossaire': '2026-10-13',
-  '/analyse-produits': '2026-04-30',
-  '/analyse-produits/ethias-savings-21': '2026-04-12',
+  '/analyse-produits': '2026-12-28',
+  '/analyse-produits/ethias-savings-21': '2026-12-28',
   '/analyse-produits/kbc-pricos': '2026-04-08',
   '/analyse-produits/argenta-pensioenspaarfonds': '2026-04-08',
   '/analyse-produits/bnp-b-pension': '2026-04-09',
@@ -51,8 +52,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/analyse-produits/crelan-invest-opportunities': '2026-04-27',
   '/analyse-produits/bnp-comfort-equity': '2026-04-30',
   '/analyse-produits/carmignac-investissement': '2026-04-30',
-  '/analyse-produits/ag-safe-plus': '2026-04-12',
-  '/analyse-produits/belfius-invest-capital-safe': '2026-04-13',
+  '/analyse-produits/ag-safe-plus': '2026-12-28',
+  '/analyse-produits/belfius-invest-capital-safe': '2026-12-28',
   '/a-propos': '2026-08-04',
   '/mentions-legales': '2026-10-13',
   '/politique-confidentialite': '2026-08-04',
@@ -108,4 +109,86 @@ export function buildAlternates(locale: string, path = '') {
     canonical: absoluteUrl(locale, path),
     languages,
   };
+}
+
+/** Appended to page titles when the result still fits in a search result. */
+const TITLE_SUFFIX = ' | ClearInvest';
+
+/** Google truncates titles at roughly 60 characters. */
+const TITLE_MAX = 60;
+
+/** Open Graph wants language_TERRITORY codes, not bare language tags. */
+const OG_LOCALE: Record<string, string> = { fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB' };
+
+/**
+ * Complete metadata for one page: title, description, canonical, hreflang and
+ * social card.
+ *
+ * Next.js replaces `openGraph` and `twitter` wholesale instead of merging them
+ * with the parent layout's. A page that omits them inherits the homepage's
+ * title and URL, and a page that sets only some fields loses the image. Going
+ * through this helper keeps every page's share card its own, and complete.
+ */
+export function pageMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: {
+  locale: string;
+  /** Route below the locale segment, '' for the homepage. */
+  path: string;
+  title: string;
+  description: string;
+}): Metadata {
+  const image = {
+    url: (routing.locales as readonly string[]).includes(locale)
+      ? `/og-image-${locale}.png`
+      : '/og-image.png',
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
+
+  return {
+    // The brand suffix is dropped when it would push the title past the limit:
+    // the site name already appears next to the URL in search results.
+    title: {
+      absolute:
+        title.includes('ClearInvest') || title.length + TITLE_SUFFIX.length > TITLE_MAX
+          ? title
+          : title + TITLE_SUFFIX,
+    },
+    description,
+    alternates: buildAlternates(locale, path),
+    openGraph: {
+      siteName: 'ClearInvest',
+      type: 'website',
+      locale: OG_LOCALE[locale] ?? OG_LOCALE.fr,
+      url: absoluteUrl(locale, path),
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image.url],
+    },
+  };
+}
+
+/**
+ * As many whole leading sentences of `text` as fit in `max` characters, and
+ * always at least the first — for meta descriptions drawn from page copy.
+ */
+export function leadingSentences(text: string, max: number): string {
+  const [first = '', ...rest] = text.split(/(?<=[.!?])\s+/);
+  let out = first;
+  for (const sentence of rest) {
+    if (out.length + 1 + sentence.length > max) break;
+    out += ` ${sentence}`;
+  }
+  return out;
 }

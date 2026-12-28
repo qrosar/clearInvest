@@ -1,19 +1,38 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-const chartPoints = [
-  { count: 5,  bank: 5,  etf: 5  },
-  { count: 10, bank: 9,  etf: 13 },
-  { count: 15, bank: 14, etf: 24 },
-  { count: 20, bank: 20, etf: 42 },
-  { count: 25, bank: 26, etf: 67 },
-  { count: 30, bank: 35, etf: 96 },
-];
+// The chart and every amount next to it derive from these assumptions, so they
+// can't drift apart. 3% is what the better regulated accounts pay in December
+// 2026, loyalty premium included — generous as a 30-year average.
+const MONTHLY = 300;
+const ETF_RATE = 0.08;
+const SAVINGS_RATE = 0.03;
+const HORIZON = 30;
+
+/** Value after `years` of end-of-year deposits, as in the guides' examples. */
+const futureValue = (rate: number, years: number) =>
+  (MONTHLY * 12 * ((1 + rate) ** years - 1)) / rate;
+
+const toThousands = (n: number) => Math.round(n / 1000) * 1000;
+
+const ETF_FINAL = toThousands(futureValue(ETF_RATE, HORIZON));
+const SAVINGS_FINAL = toThousands(futureValue(SAVINGS_RATE, HORIZON));
+
+// Bar heights as a share of the plot, leaving a little headroom at the top.
+const barHeight = (value: number) => (value / ETF_FINAL) * 96;
+
+const chartPoints = [5, 10, 15, 20, 25, 30].map(count => ({
+  count,
+  bank: barHeight(futureValue(SAVINGS_RATE, count)),
+  etf: barHeight(futureValue(ETF_RATE, count)),
+}));
 
 export default function Hero() {
   const t = useTranslations('hero');
+  const locale = useLocale();
+  const euros = (n: number) => `€${n.toLocaleString(locale === 'en' ? 'en-GB' : 'nl-BE')}`;
   const chartData = chartPoints.map(p => ({ ...p, label: t('chart_year_label', { count: p.count }) }));
 
   return (
@@ -88,7 +107,7 @@ export default function Hero() {
             <p className="text-sm font-bold leading-none text-[var(--forest-deep)]">
               {t('chart_badge_rate')}
             </p>
-            <p className="mt-0.5 text-xs text-[var(--forest-deep)]/70">
+            <p className="mt-0.5 text-xs text-[var(--forest-deep)]/90">
               {t('chart_badge_label')}
             </p>
           </div>
@@ -99,11 +118,11 @@ export default function Hero() {
             <div className="mb-5 flex items-center gap-5 text-xs">
               <span className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-sm bg-[#8a9ba8]" />
-                <span className="text-[var(--warm-white)]/55">{t('chart_savings')}</span>
+                <span className="text-[var(--warm-white)]/70">{t('chart_savings')}</span>
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-sm bg-[var(--sage)]" />
-                <span className="text-[var(--warm-white)]/55">{t('chart_etf')}</span>
+                <span className="text-[var(--warm-white)]/70">{t('chart_etf')}</span>
               </span>
             </div>
 
@@ -125,7 +144,7 @@ export default function Hero() {
                       style={{ height: `${etf}%` }}
                     />
                   </div>
-                  <span className="text-[10px] leading-none text-[var(--warm-white)]/35">
+                  <span className="text-[11px] leading-none text-[var(--warm-white)]/70">
                     {label}
                   </span>
                 </div>
@@ -134,21 +153,21 @@ export default function Hero() {
 
             {/* Summary row */}
             <div className="mt-5 border-t border-white/10 pt-5">
-              <p className="text-xs text-[var(--warm-white)]/45">
+              <p className="text-xs text-[var(--warm-white)]/70">
                 {t('chart_subtitle')}
               </p>
               <div className="mt-2 flex items-center justify-between">
                 <p className="font-heading text-2xl font-bold text-[var(--warm-white)]">
-                  {t('chart_value')}
+                  {euros(ETF_FINAL)}
                 </p>
-                <span className="rounded-full bg-[var(--sage)]/20 px-3 py-1 text-xs font-semibold text-[var(--sage-light)]">
-                  {t('chart_delta')}
+                <span className="rounded-full bg-[var(--sage)]/20 px-3 py-1 text-xs font-semibold text-[var(--warm-white)]">
+                  {t('chart_delta', { amount: euros(ETF_FINAL - SAVINGS_FINAL) })}
                 </span>
               </div>
             </div>
           </div>
-          <p className="mt-2.5 text-left text-[10px] text-[var(--warm-white)]/35">
-            {t('chart_disclaimer')}
+          <p className="mt-2.5 text-left text-[11px] text-[var(--warm-white)]/70">
+            {t('chart_disclaimer', { savingsRate: SAVINGS_RATE * 100 })}
           </p>
         </div>
       </div>

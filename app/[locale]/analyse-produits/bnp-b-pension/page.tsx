@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
 import { PensionFeeChart } from '@/components/analyse-produits/LazyFeeCharts';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import { ArticleJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -11,21 +11,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }> 
 }) {
   const { locale } = await params;
-  const titles = { 
-    fr: 'BNP Paribas B Pension analyse — Frais de 3% qui détruisent votre retraite', 
-    nl: 'BNP Paribas B Pension analyse — 3% instapkosten die uw pensioen vernietigen', 
-    en: 'BNP Paribas B Pension Review — How 3% Entry Fees Destroy Your Retirement' 
-  }
-  const descriptions = { 
-    fr: 'BNP Paribas B Pension vaut-il le coup ? Analyse des frais d\'entrée de 3%, du TER de 1,25% et comparaison avec un ETF Monde sur 30 ans.', 
-    nl: 'Is BNP Paribas B Pension het waard? Analyse van de instapkosten van 3%, TER van 1,25% en vergelijking met een wereld-ETF over 30 jaar.', 
-    en: 'Is BNP Paribas B Pension worth it? Analysis of 3% entry fees, 1.25% TER, and comparison with a World ETF over 30 years.' 
-  }
-  return {
-    title: titles[locale as keyof typeof titles] ?? titles.fr,
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/analyse-produits/bnp-b-pension'),
-  }
+  const t = await getTranslations({ locale, namespace: 'analyseBnpPension' });
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits/bnp-b-pension',
+    title: t('meta_title'),
+    description: t('meta_description'),
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -61,7 +53,7 @@ function Divider() {
 function TldrBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-5">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-600">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-700">{label}</p>
       <p className="text-sm leading-relaxed text-amber-800">{children}</p>
     </div>
   );
@@ -70,7 +62,7 @@ function TldrBox({ label, children }: { label: string; children: React.ReactNode
 function AdvantageBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-xl border border-[var(--forest)]/20 bg-[var(--sage-pale)]/40 px-5 py-4">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--forest)]/70">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--forest)]">{label}</p>
       <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{children}</p>
     </div>
   );
@@ -101,7 +93,7 @@ function NeutralCallout({ children }: { children: React.ReactNode }) {
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--warm-tan)]/20 py-3 last:border-0">
-      <span className="text-sm font-medium text-[var(--charcoal)]/50">{label}</span>
+      <span className="text-sm font-medium text-[var(--charcoal)]/70">{label}</span>
       <span className="text-right text-sm font-bold text-[var(--charcoal)]">{value}</span>
     </div>
   );
@@ -121,7 +113,7 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -171,11 +163,11 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] p-6">
               <p className="font-heading text-lg font-bold text-[var(--charcoal)]">{t('s2_entry_title')}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">{t('s2_entry_desc')}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s2_entry_desc')}</p>
             </div>
             <div className="rounded-2xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] p-6">
               <p className="font-heading text-lg font-bold text-[var(--charcoal)]">{t('s2_ter_title')}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">{t('s2_ter_desc')}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s2_ter_desc')}</p>
             </div>
           </div>
           
@@ -221,50 +213,50 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s4_table_col1')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--forest)]">{t('s4_table_col2')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">3,00%</td>
-                  <td className="px-4 py-3 font-medium text-green-600">0%</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">3,00%</td>
+                  <td className="px-4 py-3 font-medium text-green-800">0%</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row2')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">1,25%</td>
-                  <td className="px-4 py-3 font-medium text-green-600">0,17%</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row2')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">1,25%</td>
+                  <td className="px-4 py-3 font-medium text-green-800">0,17%</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row3')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row3')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_val_bnp_return')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_val_etf_return')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row4')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row4')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_val_bnp_gross')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_val_etf_gross')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row5')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_val_bnp_exit')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row5')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_val_bnp_exit')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">—</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row6')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row6')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">—</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_val_etf_tob')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_val_etf_tob')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row7')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row7')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">—</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_val_etf_cgt')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_val_etf_cgt')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row8')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">+9 450 €</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row8')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">+9 450 €</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">0 €</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40 bg-[var(--sage-pale)]/30">
@@ -289,7 +281,7 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
 
           <PensionFeeChart namespace="analyseBnpPension" grossReturn={0.043} ter={0.0125} />
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_methodology_note')}
           </p>
 
@@ -316,11 +308,11 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
           <h3 className="mt-8 font-heading text-xl font-bold text-[var(--charcoal)]">{t('s_hybrid_verdict_title')}</h3>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="rounded-2xl border border-[var(--warm-tan)]/30 bg-[var(--warm-white)] p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--charcoal)]/40">{t('s_hybrid_option_a_name')}</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--charcoal)]/70">{t('s_hybrid_option_a_name')}</p>
               <p className="mt-2 text-2xl font-bold text-[var(--charcoal)]">{t('s_hybrid_option_a_val')}</p>
             </div>
             <div className="rounded-2xl border border-[var(--forest)]/20 bg-[var(--sage-pale)]/30 p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--forest)]/60">{t('s_hybrid_option_b_name')}</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--forest)]">{t('s_hybrid_option_b_name')}</p>
               <p className="mt-2 text-2xl font-bold text-[var(--forest)]">{t('s_hybrid_option_b_val')}</p>
             </div>
           </div>
@@ -334,7 +326,7 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
           <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)]">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="bg-[var(--warm-tan)]/10 text-[var(--charcoal)]/50">
+                <tr className="bg-[var(--warm-tan)]/10 text-[var(--charcoal)]/70">
                   <th className="px-4 py-3 font-semibold">{t('s_hybrid_table_year')}</th>
                   <th className="px-4 py-3 font-semibold">{t('s_hybrid_table_advantage')}</th>
                   <th className="px-4 py-3 font-semibold">{t('s_hybrid_table_bonus')}</th>
@@ -343,36 +335,36 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20 tabular-nums">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">1</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_hybrid_row_y1_adv')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">283,50 €</td>
-                  <td className="px-4 py-3 font-bold text-green-700">{t('s_hybrid_row_y1_diff')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">1</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_hybrid_row_y1_adv')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">283,50 €</td>
+                  <td className="px-4 py-3 font-bold text-green-800">{t('s_hybrid_row_y1_diff')}</td>
                 </tr>
                 <tr className="bg-amber-50/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">5</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_hybrid_row_y5_adv')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">283,50 €</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">5</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_hybrid_row_y5_adv')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">283,50 €</td>
                   <td className="px-4 py-3 font-bold text-amber-700 flex items-center gap-2">
                     {t('s_hybrid_row_y5_diff')}
-                    <span className="hidden text-[10px] font-normal uppercase tracking-tighter sm:inline">← {t('s_hybrid_crossover_label')}</span>
+                    <span className="hidden text-[11px] font-normal uppercase tracking-tighter sm:inline">← {t('s_hybrid_crossover_label')}</span>
                   </td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">10</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_hybrid_row_y10_adv')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">283,50 €</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">10</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_hybrid_row_y10_adv')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">283,50 €</td>
                   <td className="px-4 py-3 font-bold text-red-700">{t('s_hybrid_row_y10_diff')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">20</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_hybrid_row_y20_adv')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">283,50 €</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">20</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_hybrid_row_y20_adv')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">283,50 €</td>
                   <td className="px-4 py-3 font-bold text-red-700">{t('s_hybrid_row_y20_diff')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">30</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_hybrid_row_y30_adv')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">283,50 €</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">30</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_hybrid_row_y30_adv')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">283,50 €</td>
                   <td className="px-4 py-3 font-bold text-red-700">{t('s_hybrid_row_y30_diff')}</td>
                 </tr>
               </tbody>
@@ -408,36 +400,36 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s_caf_meca_col_a')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s_caf_meca_col_b')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_meca_row_bonus')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_meca_row_bonus')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">1 050 €</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">1 050 €</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_meca_row_onss')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">−137 €</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s_caf_meca_val_onss_b')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_meca_row_onss')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">−137 €</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s_caf_meca_val_onss_b')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_meca_row_ir')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">−456 €</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_caf_meca_val_ir_b')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_meca_row_ir')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">−456 €</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_caf_meca_val_ir_b')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_meca_row_fiscal')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_meca_row_fiscal')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">0 €</td>
-                  <td className="px-4 py-3 font-medium text-green-600">+315 €</td>
+                  <td className="px-4 py-3 font-medium text-green-800">+315 €</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40 bg-[var(--sage-pale)]/30">
                   <td className="px-4 py-4 font-bold text-[var(--charcoal)]">{t('s_caf_meca_row_result')}</td>
                   <td className="px-4 py-4 font-bold text-[var(--charcoal)]">{t('s_caf_meca_val_result_a')}</td>
-                  <td className="px-4 py-4 font-bold text-red-600">{t('s_caf_meca_val_result_b')}</td>
+                  <td className="px-4 py-4 font-bold text-red-700">{t('s_caf_meca_val_result_b')}</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s_caf_meca_row_capital')}</td>
@@ -460,36 +452,36 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-[var(--forest)]">{t('s_caf_compare_col_a')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s_caf_compare_col_b')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_compare_row_sacrifice')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_compare_row_sacrifice')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">210 €</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">210 €</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_compare_row_capital_inv')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_compare_row_capital_inv')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s_caf_compare_val_capital_a')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s_caf_compare_val_capital_b')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_compare_row_fees')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">0,17 % TER</td>
-                  <td className="px-4 py-3 font-medium text-red-600">~1,40 % TER</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_compare_row_fees')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">0,17 % TER</td>
+                  <td className="px-4 py-3 font-medium text-red-700">~1,40 % TER</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_compare_row_gross')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_compare_row_gross')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">~75 600 €</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">~66 350 €</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s_caf_compare_row_tax')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_caf_compare_val_tax_a')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s_caf_compare_val_tax_b')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s_caf_compare_row_tax')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_caf_compare_val_tax_a')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s_caf_compare_val_tax_b')}</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40 bg-[var(--sage-pale)]/30">
                   <td className="px-4 py-4 font-bold text-[var(--charcoal)]">{t('s_caf_compare_row_net')}</td>
@@ -520,8 +512,8 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
           <Body>{t('s_caf_concl_p3')}</Body>
           <Body>{t('s_caf_concl_p4')}</Body>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">{t('s_caf_methodology')}</p>
-          <p className="mt-2 text-xs italic leading-relaxed text-[var(--charcoal)]/30">{t('s_caf_disclaimer')}</p>
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">{t('s_caf_methodology')}</p>
+          <p className="mt-2 text-xs italic leading-relaxed text-[var(--charcoal)]/70">{t('s_caf_disclaimer')}</p>
         </section>
 
         <Divider />
@@ -533,7 +525,7 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
           <ul className="mt-6 space-y-4">
             {[t('s5_point1'), t('s5_point2'), t('s5_point3')].map((point, i) => (
               <li key={i} className="flex gap-3 text-base leading-relaxed text-[var(--charcoal)]/75">
-                <span className="flex-shrink-0 text-[var(--charcoal)]/30">—</span>
+                <span className="flex-shrink-0 text-[var(--charcoal)]/70">—</span>
                 <span>{point}</span>
               </li>
             ))}
@@ -560,11 +552,11 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_ideal_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_ideal_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_ideal_desc')}</p>
             </div>
             <div>
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_avoid_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_avoid_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_avoid_desc')}</p>
             </div>
           </div>
@@ -610,7 +602,7 @@ export default async function BnpPensionAnalysisPage({ params }: { params: Promi
         <div className="mt-10 text-center">
           <Link
             href="/analyse-produits"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('cta_tertiary')}
           </Link>

@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 import { asDynamic } from '@/lib/i18n/dynamicKeys';
 
 export async function generateMetadata({
@@ -20,11 +21,12 @@ export async function generateMetadata({
     nl: 'TOB, roerende voorheffing, Reynders-taks en meerwaardebelasting: alles over de Belgische fiscaliteit.', 
     en: 'TOB, withholding tax, Reynders tax and capital gains tax: everything you need to know about Belgian taxation.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/comprendre/fiscalite',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/comprendre/fiscalite'),
-  }
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -75,23 +77,23 @@ function TaxCard({ name, rate, appliesLabel, appliesTo, whenLabel, when, insight
         <span className={`flex-shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
           highlight
             ? 'bg-[var(--forest)]/10 text-[var(--forest)]'
-            : 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/60'
+            : 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/75'
         }`}>
           {rate}
         </span>
       </div>
       <dl className="mt-3 space-y-1.5 text-sm">
         <div className="flex gap-2">
-          <dt className="w-28 flex-shrink-0 text-[var(--charcoal)]/40">{appliesLabel}</dt>
+          <dt className="w-28 flex-shrink-0 text-[var(--charcoal)]/70">{appliesLabel}</dt>
           <dd className="text-[var(--charcoal)]/70">{appliesTo}</dd>
         </div>
         <div className="flex gap-2">
-          <dt className="w-28 flex-shrink-0 text-[var(--charcoal)]/40">{whenLabel}</dt>
+          <dt className="w-28 flex-shrink-0 text-[var(--charcoal)]/70">{whenLabel}</dt>
           <dd className="text-[var(--charcoal)]/70">{when}</dd>
         </div>
       </dl>
       <div className="mt-4 border-t border-[var(--warm-tan)]/30 pt-3">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
           {insightLabel}
         </p>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--charcoal)]/70">{insight}</p>
@@ -144,7 +146,7 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -159,7 +161,7 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
 
         {/* Glossary prompt */}
-        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/45">
+        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/70">
           {tc('glossaryPrompt')}{' '}
           <Link href="/ressources/glossaire" className="text-[var(--forest)] underline-offset-2 hover:underline">
             {tc('glossaryLink')}
@@ -206,6 +208,11 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
               />
             ))}
           </div>
+
+          <div className="mt-5 rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-cream)] px-5 py-4">
+            <p className="text-sm font-semibold text-[var(--charcoal)]">{t('tact_title')}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('tact_text')}</p>
+          </div>
         </section>
 
         <Divider />
@@ -219,7 +226,7 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
               <thead>
                 <tr className="border-b border-[var(--warm-tan)]/50 bg-[var(--warm-cream)]">
                   {cols.map(col => (
-                    <th key={col} className="px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">
+                    <th key={col} className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">
                       {col}
                     </th>
                   ))}
@@ -238,11 +245,11 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
                     <td className={`px-4 py-3 font-medium ${row.etf ? 'text-[var(--forest)]' : 'text-[var(--charcoal)]'}`}>
                       {row.product}
                     </td>
-                    <td className="px-4 py-3 text-[var(--charcoal)]/65">{row.tob}</td>
-                    <td className="px-4 py-3 text-[var(--charcoal)]/65">{row.precompte}</td>
-                    <td className="px-4 py-3 text-[var(--charcoal)]/65">{row.reynders}</td>
-                    <td className="px-4 py-3 text-[var(--charcoal)]/65">{row.pv}</td>
-                    <td className="px-4 py-3 text-[var(--charcoal)]/65">{row.other}</td>
+                    <td className="px-4 py-3 text-[var(--charcoal)]/75">{row.tob}</td>
+                    <td className="px-4 py-3 text-[var(--charcoal)]/75">{row.precompte}</td>
+                    <td className="px-4 py-3 text-[var(--charcoal)]/75">{row.reynders}</td>
+                    <td className="px-4 py-3 text-[var(--charcoal)]/75">{row.pv}</td>
+                    <td className="px-4 py-3 text-[var(--charcoal)]/75">{row.other}</td>
                   </tr>
                 ))}
               </tbody>
@@ -250,11 +257,11 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
             <div className="space-y-1.5 border-t border-[var(--warm-tan)]/30 bg-[var(--warm-cream)] px-4 py-2.5">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 flex-shrink-0 rounded-sm bg-[var(--sage-pale)]" />
-                <p className="text-[11px] text-[var(--charcoal)]/45">{t('table_legend')}</p>
+                <p className="text-xs text-[var(--charcoal)]/70">{t('table_legend')}</p>
               </div>
-              <p className="text-[11px] text-[var(--charcoal)]/40">{t('table_note1')}</p>
-              <p className="text-[11px] text-[var(--charcoal)]/40">{t('table_note2')}</p>
-              <p className="text-[11px] text-[var(--charcoal)]/40">{t('table_note3')}</p>
+              <p className="text-xs text-[var(--charcoal)]/70">{t('table_note1')}</p>
+              <p className="text-xs text-[var(--charcoal)]/70">{t('table_note2')}</p>
+              <p className="text-xs text-[var(--charcoal)]/70">{t('table_note3')}</p>
             </div>
           </div>
         </section>
@@ -263,10 +270,10 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
 
         {/* ── Disclaimer ── */}
         <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-5 py-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
             {t('disclaimer_label')}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
             {t('disclaimer_text')}
           </p>
         </div>
@@ -278,7 +285,7 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
           <p className="font-heading text-xl font-semibold text-[var(--charcoal)]">
             {t('cta_title')}
           </p>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/55">
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/70">
             {t('cta_subtitle')}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -299,13 +306,14 @@ export default async function FiscalitePage({ params }: { params: Promise<{ loca
           </div>
         </section>
 
+        <Sources path="/comprendre/fiscalite" />
         <LastUpdated path="/comprendre/fiscalite" />
 
         {/* Back link */}
         <div className="mt-6 text-center">
           <Link
             href="/comprendre"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

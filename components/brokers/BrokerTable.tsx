@@ -1,65 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React from 'react';
 import { useTranslations } from 'next-intl';
+import Tooltip, { TooltipIcon } from '@/components/ui/Tooltip';
 import { taxLevel, type Broker, type TaxLevel } from '@/lib/brokers/brokers';
 import { asDynamic, type DynamicTranslator } from '@/lib/i18n/dynamicKeys';
-
-// ── Portal tooltip — same pattern as TerInfoIcon ──────────────────────────────
-function Tip({ text, children }: { text: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-
-  function show() {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    setPos({ x: r.left + r.width / 2, y: r.top });
-  }
-  function hide() {
-    setPos(null);
-  }
-
-  return (
-    <>
-      <span ref={ref} onMouseEnter={show} onMouseLeave={hide} className="cursor-help">
-        {children}
-      </span>
-      {pos &&
-        createPortal(
-          <div
-            role="tooltip"
-            style={{
-              position: 'fixed',
-              left: `${pos.x}px`,
-              top: `${pos.y - 10}px`,
-              transform: 'translate(-50%, -100%)',
-              zIndex: 9999,
-              maxWidth: 'min(260px, calc(100vw - 2rem))',
-            }}
-            className="pointer-events-none rounded-lg bg-[var(--charcoal)] px-3 py-2 text-[11px] leading-relaxed text-white shadow-xl"
-          >
-            {text}
-            <span
-              aria-hidden
-              style={{
-                position: 'absolute',
-                left: '50%',
-                top: '100%',
-                transform: 'translateX(-50%)',
-                width: 0,
-                height: 0,
-                borderLeft: '5px solid transparent',
-                borderRight: '5px solid transparent',
-                borderTop: '5px solid var(--charcoal)',
-              }}
-            />
-          </div>,
-          document.body,
-        )}
-    </>
-  );
-}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -73,15 +18,17 @@ const DISPLAY_ORDER = [
 
 // ── Cell components ───────────────────────────────────────────────────────────
 function Yes() {
+  const t = useTranslations('brokers');
   return (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--forest)]/10 text-sm font-bold text-[var(--forest)]">
+    <span role="img" aria-label={t('yes')} className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--forest)]/10 text-sm font-bold text-[var(--forest)]">
       ✓
     </span>
   );
 }
 function No() {
+  const t = useTranslations('brokers');
   return (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-50 text-sm font-bold text-red-500">
+    <span role="img" aria-label={t('no')} className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-50 text-sm font-bold text-red-700">
       ✗
     </span>
   );
@@ -89,7 +36,7 @@ function No() {
 const TAX_PILL: Record<TaxLevel, string> = {
   all: 'bg-[var(--forest)]/10 text-[var(--forest)]',
   tob: 'bg-amber-100 text-amber-700',
-  none: 'bg-red-50 text-red-600',
+  none: 'bg-red-50 text-red-700',
 };
 
 /** One pill for the whole Belgian tax picture: everything, TOB only, or nothing. */
@@ -97,7 +44,7 @@ function TaxCell({ level }: { level: TaxLevel }) {
   const t = useTranslations('brokers');
   return (
     <span
-      className={`inline-flex h-6 items-center justify-center whitespace-nowrap rounded-full px-2 text-[10px] font-semibold ${TAX_PILL[level]}`}
+      className={`inline-flex h-6 items-center justify-center whitespace-nowrap rounded-full px-2 text-[11px] font-semibold ${TAX_PILL[level]}`}
     >
       {t(`tax_${level}`)}
     </span>
@@ -114,33 +61,31 @@ function resolve(t: DynamicTranslator, value: string) {
 
 function FeeCell({ value, note }: { value: string; note?: string }) {
   const isEmpty = value === '—';
-  const baseClass = `font-mono text-xs ${isEmpty ? 'text-[var(--charcoal)]/30' : 'text-[var(--charcoal)]'}`;
+  const baseClass = `font-mono text-xs ${isEmpty ? 'text-[var(--charcoal)]/70' : 'text-[var(--charcoal)]'}`;
   if (!note) return <span className={baseClass}>{value}</span>;
   return (
-    <Tip text={note}>
+    <Tooltip text={note}>
       <span className={baseClass}>
         {value}
-        <sup className="ml-px text-[9px] font-semibold not-italic text-[var(--charcoal)]/40">*</sup>
+        <sup className="ml-px text-[11px] font-semibold not-italic text-[var(--charcoal)]/70">*</sup>
       </span>
-    </Tip>
+    </Tooltip>
   );
 }
 
 function ColHeader({ label, tooltip }: { label: string; tooltip: string }) {
   return (
-    <Tip text={tooltip}>
+    <Tooltip text={tooltip}>
       <span className="inline-flex items-center justify-center gap-1">
         {label}
-        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[var(--charcoal)]/25 text-[9px] text-[var(--charcoal)]/40">
-          i
-        </span>
+        <TooltipIcon />
       </span>
-    </Tip>
+    </Tooltip>
   );
 }
 
 // Shared cell padding constants
-const TH = 'px-3 py-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--charcoal)]/50';
+const TH = 'px-3 py-3 text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70';
 const TD = 'px-3 py-2.5';
 
 // ── Main component ────────────────────────────────────────────────────────────
@@ -245,7 +190,7 @@ export default function BrokerTable({ brokers, highlightIds }: Props) {
                   {/* Tier divider row */}
                   <tr key={`divider-${key}`} className="border-b border-[var(--warm-tan)]/20 bg-[var(--warm-cream)]/60">
                     <td colSpan={7} className="px-4 py-1.5">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/40">
+                      <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
                         {label}
                       </span>
                     </td>
@@ -275,9 +220,9 @@ export default function BrokerTable({ brokers, highlightIds }: Props) {
                             </span>
                             {broker.recommendedBadge && (
                               <span
-                                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                                className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
                                   broker.recommendedBadge === 'meilleur_cout'
-                                    ? 'bg-[var(--sage)]/20 text-[var(--sage)]'
+                                    ? 'bg-[var(--sage)]/20 text-[var(--forest)]'
                                     : 'bg-[var(--forest)]/10 text-[var(--forest)]'
                                 }`}
                               >
@@ -288,7 +233,7 @@ export default function BrokerTable({ brokers, highlightIds }: Props) {
                             {broker.warningNote && (
                               <a
                                 href={`#broker-${broker.id}`}
-                                className="text-[10px] text-[var(--charcoal)]/35 no-underline hover:text-[var(--charcoal)]/60"
+                                className="text-[11px] text-[var(--charcoal)]/70 no-underline hover:text-[var(--charcoal)]/75"
                                 title={t('note_scroll_hint')}
                               >
                                 ℹ️
@@ -313,9 +258,9 @@ export default function BrokerTable({ brokers, highlightIds }: Props) {
                         <td className={`${TD} text-center`}>
                           {broker.automation.savingsPlan ? (
                             broker.id === 'saxo' ? (
-                              <Tip text={tDyn('saxo_fs0_note')}>
+                              <Tooltip text={tDyn('saxo_fs0_note')}>
                                 <span className="cursor-help"><Yes /></span>
-                              </Tip>
+                              </Tooltip>
                             ) : (
                               <Yes />
                             )
@@ -336,7 +281,7 @@ export default function BrokerTable({ brokers, highlightIds }: Props) {
                         <td className={`${TD} text-center`}>
                           <span className={`whitespace-nowrap font-mono text-xs ${
                             broker.protectionCash === '—'
-                              ? 'text-[var(--charcoal)]/30'
+                              ? 'text-[var(--charcoal)]/70'
                               : 'text-[var(--charcoal)]'
                           }`}>
                             {broker.protectionCash}

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { STRATEGIES } from '@/lib/strategies/strategies';
 import { STRATEGY_CONTENT } from '@/lib/strategies/strategyContent';
 import StrategyDetail from '@/components/strategies/StrategyDetail';
-import { buildAlternates } from '@/lib/site';
+import { leadingSentences, pageMetadata } from '@/lib/site';
 import { asDynamic } from '@/lib/i18n/dynamicKeys';
 
 interface Props {
@@ -18,15 +18,16 @@ export async function generateMetadata({ params }: Props) {
   const strategy = STRATEGIES.find(s => s.id === id);
   if (!strategy) return {};
 
+  const tDetail = await getTranslations({ locale, namespace: 'strategyDetail' });
   const name = tDyn(`${id}.name`);
-  const tagline = tDyn(`${id}.tagline`);
+  const tickers = strategy.etfs.map(e => e.ticker).join(' + ');
 
-  return {
-    // The locale layout's title template already appends "| ClearInvest".
-    title: name,
-    description: tagline,
-    alternates: buildAlternates(locale, `/strategies/${id}`),
-  }
+  return pageMetadata({
+    locale,
+    path: `/strategies/${id}`,
+    title: `${name} (${tickers}) — ${tDetail('meta_title_suffix')}`,
+    description: leadingSentences(tDyn(`${id}.description`), 160),
+  });
 }
 
 export async function generateStaticParams() {

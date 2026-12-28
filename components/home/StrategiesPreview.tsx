@@ -14,20 +14,20 @@ const strategyConfig = [
     cardClass: 'bg-[#e8f0e9] border border-[#c4d9c6]',
     tagClass: 'bg-[#c4d9c6] text-[var(--forest)]',
     textClass: 'text-[var(--forest)]',
-    descClass: 'text-[#2d5a35]/65',
+    descClass: 'text-[#2d5a35]',
     etfTag: 'IMIE',
   },
   {
     nameKey: 'balanced_name',
     taglineKey: 'balanced_tagline',
     descKey: 'balanced_desc',
-    href: '/strategies/tech-us',
+    href: '/strategies/monde-complet',
     // amber-light (#f5d49a)
     cardClass: 'bg-[#f5d49a] border border-[#e8c070]',
     tagClass: 'bg-[#e8c070] text-[#5a3e00]',
     textClass: 'text-[#5a3e00]',
-    descClass: 'text-[#5a3e00]/65',
-    etfTag: 'CNDX',
+    descClass: 'text-[#5a3e00]/90',
+    etfTag: 'IWDA + EMIM',
   },
   {
     nameKey: 'esg_name',
@@ -38,7 +38,7 @@ const strategyConfig = [
     cardClass: 'bg-[#e8edf2] border border-[#c8d4de]',
     tagClass: 'bg-[#c8d4de] text-[#3a4a5a]',
     textClass: 'text-[#3a4a5a]',
-    descClass: 'text-[#3a4a5a]/65',
+    descClass: 'text-[#3a4a5a]/90',
     etfTag: 'XMAW',
   },
 ] as const;
@@ -72,7 +72,7 @@ export default function StrategiesPreview() {
           <h2 className="font-heading text-3xl font-semibold text-[var(--charcoal)] md:text-4xl">
             {t('heading')}
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-[var(--charcoal)]/60">
+          <p className="mx-auto mt-3 max-w-xl text-base text-[var(--charcoal)]/75">
             {t('subtitle')}
           </p>
         </div>

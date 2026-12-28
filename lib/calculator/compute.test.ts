@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PRODUCTS, type Product } from './products';
-import { CGT_ANNUAL_EXEMPTION, cgtExemptionFor, computeGrowth } from './compute';
+import { CGT_ANNUAL_EXEMPTION, cgtExemptionFor, computeGrowth, inTodaysEuros } from './compute';
 
 function product(id: string): Product {
   const p = PRODUCTS.find(x => x.id === id);
@@ -255,5 +255,13 @@ describe('pension savings', () => {
     const low = computeGrowth(p, 112.5, 30, 0, undefined, 1050);
     const high = computeGrowth(p, 112.5, 30, 0, undefined, 1350);
     expect(high.taxBreakdown.taxBenefit).toBeGreaterThan(low.taxBreakdown.taxBenefit);
+  });
+});
+
+describe('inTodaysEuros', () => {
+  it('deflates by the assumed rate over the whole horizon', () => {
+    expect(inTodaysEuros(1000, 0)).toBe(1000);
+    expect(inTodaysEuros(1000, 1, 0.02)).toBeCloseTo(980.39, 2);
+    expect(inTodaysEuros(408_000, 30, 0.02)).toBeCloseTo(225_245, -1);
   });
 });

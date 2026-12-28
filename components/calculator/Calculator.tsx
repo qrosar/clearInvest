@@ -5,13 +5,17 @@ import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { PRODUCTS, type Product } from '@/lib/calculator/products';
-import { computeGrowth, type TaxBreakdown, type DividendBreakdown } from '@/lib/calculator/compute';
+import { computeGrowth, formatEuro, type TaxBreakdown, type DividendBreakdown } from '@/lib/calculator/compute';
 import ProductSelector from './ProductSelector';
 import ResultSummary from './ResultSummary';
 import NumberField from './NumberField';
 
 const MIN_YEARS = 1;
 const MAX_YEARS = 60;
+
+// What a visitor sees before choosing anything: the default ETF strategy next to
+// one of the best-paying regulated savings accounts.
+const DEFAULT_COMPARISON = ['tout-en-un', 'savings-belfius-flow'];
 
 // Recharts must not render server-side (uses DOM APIs)
 const ResultChart = dynamic(() => import('./ResultChart'), { ssr: false });
@@ -39,7 +43,7 @@ export default function Calculator() {
   const searchParams = useSearchParams();
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
     const strategyId = searchParams.get('strategy');
-    return strategyId && PRODUCTS.some(p => p.id === strategyId) ? [strategyId] : [];
+    return strategyId && PRODUCTS.some(p => p.id === strategyId) ? [strategyId] : DEFAULT_COMPARISON;
   });
 
   // Per-product rate overrides (initialised from defaultRate, editable inline)
@@ -120,7 +124,7 @@ export default function Calculator() {
               {t('lump_sum_label')}
             </label>
             <div className="flex items-center gap-1">
-              {effectiveLumpSum > 0 && <span className="text-sm text-[var(--charcoal)]/40">€</span>}
+              {effectiveLumpSum > 0 && <span className="text-sm text-[var(--charcoal)]/70">€</span>}
               <NumberField
                 value={effectiveLumpSum}
                 min={0}
@@ -130,17 +134,18 @@ export default function Calculator() {
                 ariaLabel={t('lump_sum_label')}
                 className="w-24 rounded border border-[var(--warm-tan)] bg-[var(--warm-white)]
                   px-2 py-1 text-right text-sm font-bold text-[var(--charcoal)]
-                  placeholder:font-normal placeholder:text-[var(--charcoal)]/35
+                  placeholder:font-normal placeholder:text-[var(--charcoal)]/70
                   focus:outline-none focus:ring-1 focus:ring-[var(--forest)]"
               />
             </div>
           </div>
           <input
             type="range" min={0} max={2000000} step={1000} value={effectiveLumpSum}
+            aria-label={t('lump_sum_label')} aria-valuetext={formatEuro(effectiveLumpSum)}
             onChange={e => setLumpSum(Number(e.target.value))}
             className="w-full" style={{ accentColor: 'var(--forest)' }}
           />
-          <div className="mt-1 flex justify-between text-[10px] text-[var(--charcoal)]/35">
+          <div className="mt-1 flex justify-between text-[11px] text-[var(--charcoal)]/70">
             <span>{t('lump_sum_none')}</span><span>€2.000.000</span>
           </div>
         </div>
@@ -157,21 +162,22 @@ export default function Calculator() {
                   key={annual}
                   type="button"
                   onClick={() => setPensionAnnual(annual)}
+                  aria-pressed={pensionAnnual === annual}
                   className={`flex flex-1 flex-col rounded-xl border-2 px-3 py-3 text-left transition-colors ${
                     pensionAnnual === annual
                       ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
                       : 'border-[var(--warm-tan)] bg-[var(--warm-white)] text-[var(--charcoal)] hover:border-[var(--forest)]/50'
                   }`}
                 >
-                  <span className="text-sm font-bold">€{annual.toLocaleString('fr-BE')} / an</span>
-                  <span className={`mt-0.5 text-[10px] leading-snug ${pensionAnnual === annual ? 'text-white/75' : 'text-[var(--charcoal)]/45'}`}>
+                  <span className="text-sm font-bold">€{annual.toLocaleString('fr-BE')}{t('per_year_suffix')}</span>
+                  <span className={`mt-0.5 text-[11px] leading-snug ${pensionAnnual === annual ? 'text-white/75' : 'text-[var(--charcoal)]/70'}`}>
                     {t(annual === 1050 ? 'pension_pill_rate_30' : 'pension_pill_rate_25')}
                   </span>
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-[10px] text-[var(--charcoal)]/45">
-              → {fmtPension(pensionAnnual / 12)}/mois
+            <p className="mt-2 text-[11px] text-[var(--charcoal)]/70">
+              → {fmtPension(pensionAnnual / 12)}{t('per_month_suffix')}
             </p>
           </div>
         ) : (
@@ -181,7 +187,7 @@ export default function Calculator() {
                 {t('monthly_label')}
               </label>
               <div className="flex items-center gap-1">
-                <span className="text-sm text-[var(--charcoal)]/40">€</span>
+                <span className="text-sm text-[var(--charcoal)]/70">€</span>
                 <NumberField
                   value={monthlyContribution}
                   min={0}
@@ -196,10 +202,11 @@ export default function Calculator() {
             </div>
             <input
               type="range" min={0} max={10000} step={50} value={monthlyContribution}
+              aria-label={t('monthly_label')} aria-valuetext={formatEuro(monthlyContribution)}
               onChange={e => setMonthlyContribution(Number(e.target.value))}
               className="w-full" style={{ accentColor: 'var(--forest)' }}
             />
-            <div className="mt-1 flex justify-between text-[10px] text-[var(--charcoal)]/35">
+            <div className="mt-1 flex justify-between text-[11px] text-[var(--charcoal)]/70">
               <span>€0</span><span>€10.000</span>
             </div>
           </div>
@@ -244,15 +251,16 @@ export default function Calculator() {
               >
                 +
               </button>
-              <span className="text-sm text-[var(--charcoal)]/40">{t('years_unit')}</span>
+              <span className="text-sm text-[var(--charcoal)]/70">{t('years_unit')}</span>
             </div>
           </div>
           <input
             type="range" min={MIN_YEARS} max={MAX_YEARS} step={1} value={years}
+            aria-label={t('years_label')} aria-valuetext={`${years} ${yearsUnit(years)}`}
             onChange={e => setYears(Number(e.target.value))}
             className="w-full" style={{ accentColor: 'var(--forest)' }}
           />
-          <div className="mt-1 flex justify-between text-[10px] text-[var(--charcoal)]/35">
+          <div className="mt-1 flex justify-between text-[11px] text-[var(--charcoal)]/70">
             <span>{MIN_YEARS} {yearsUnit(MIN_YEARS)}</span><span>{MAX_YEARS} {yearsUnit(MAX_YEARS)}</span>
           </div>
           {/* Quick presets — faster than the slider on touch screens */}
@@ -262,10 +270,11 @@ export default function Calculator() {
                 key={preset}
                 type="button"
                 onClick={() => setYears(preset)}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                aria-pressed={years === preset}
+                className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-colors ${
                   years === preset
                     ? 'border-[var(--forest)] bg-[var(--forest)] text-white'
-                    : 'border-[var(--warm-tan)]/60 bg-[var(--warm-cream)] text-[var(--charcoal)]/60 hover:border-[var(--forest)]/50'
+                    : 'border-[var(--warm-tan)]/60 bg-[var(--warm-cream)] text-[var(--charcoal)]/75 hover:border-[var(--forest)]/50'
                 }`}
               >
                 {preset} {yearsUnit(preset)}
@@ -323,12 +332,12 @@ export default function Calculator() {
             />
           </>
         ) : (
-          <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-[var(--warm-tan)] text-sm text-[var(--charcoal)]/40">
+          <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-[var(--warm-tan)] text-sm text-[var(--charcoal)]/70">
             {t('no_results')}
           </div>
         )}
 
-        <p className="mt-6 text-center text-xs leading-relaxed text-[var(--charcoal)]/35">
+        <p className="mt-6 text-center text-xs leading-relaxed text-[var(--charcoal)]/70">
           {t('tax_note')}
         </p>
       </div>

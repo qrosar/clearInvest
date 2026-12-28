@@ -48,7 +48,7 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
         return (
           <div key={entry.dataKey ?? i} className="flex items-center gap-2 py-0.5">
             <span className="h-2 w-2 rounded-full flex-shrink-0" style={{ backgroundColor: entry.color }} />
-            <span className="text-[var(--charcoal)]/60 truncate">{translatedName}</span>
+            <span className="text-[var(--charcoal)]/75 truncate">{translatedName}</span>
             <span className="ml-auto font-semibold text-[var(--charcoal)]">
               {formatEuro(entry.value ?? 0)}
             </span>
@@ -66,6 +66,7 @@ function yFormatter(value: number): string {
 }
 
 export default function ResultChart({ data, products }: Props) {
+  const t = useTranslations('calculator');
   const td = useTranslations();
   const tdDyn = asDynamic(td);
   if (!data.length || !products.length) return null;
@@ -78,14 +79,14 @@ export default function ResultChart({ data, products }: Props) {
           dataKey="year"
           tickLine={false}
           axisLine={false}
-          tick={{ fontSize: 11, fill: '#2c2c2c', opacity: 0.45 }}
-          tickFormatter={v => `${v} ans`}
+          tick={{ fontSize: 11, fill: '#2c2c2c', opacity: 0.75 }}
+          tickFormatter={v => `${v} ${v === 1 ? t('years_unit_one') : t('years_unit')}`}
           interval="preserveStartEnd"
         />
         <YAxis
           tickLine={false}
           axisLine={false}
-          tick={{ fontSize: 11, fill: '#2c2c2c', opacity: 0.45 }}
+          tick={{ fontSize: 11, fill: '#2c2c2c', opacity: 0.75 }}
           tickFormatter={yFormatter}
           width={52}
         />
@@ -93,7 +94,7 @@ export default function ResultChart({ data, products }: Props) {
         <Legend
           formatter={(value: string) => {
             const translatedValue = value.startsWith('data.') ? tdDyn(value) : value;
-            return <span style={{ fontSize: 11, color: '#2c2c2c', opacity: 0.6 }}>{translatedValue}</span>;
+            return <span style={{ fontSize: 11, color: '#2c2c2c', opacity: 0.8 }}>{translatedValue}</span>;
           }}
         />
         {products.map(product => (

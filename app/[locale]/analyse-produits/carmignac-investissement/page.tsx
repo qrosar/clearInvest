@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import { ArticleJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -12,11 +12,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations('analyseCarmignacInvestissement');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits/carmignac-investissement',
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: buildAlternates(locale, '/analyse-produits/carmignac-investissement'),
-  }
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -40,7 +41,7 @@ function Body({ children }: { children: React.ReactNode }) {
 function SageCallout({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-xl border border-[var(--sage-pale)]/60 bg-[var(--sage-pale)]/20 px-5 py-4">
-      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--forest)]/60">{label}</p>
+      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--forest)]">{label}</p>
       <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{children}</p>
     </div>
   );
@@ -53,7 +54,7 @@ function Divider() {
 function TldrBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-5">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-600">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-700">{label}</p>
       <p className="text-sm leading-relaxed text-amber-800">{children}</p>
     </div>
   );
@@ -84,7 +85,7 @@ function NeutralCallout({ children }: { children: React.ReactNode }) {
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--warm-tan)]/20 py-3 last:border-0">
-      <span className="text-sm font-medium text-[var(--charcoal)]/50">{label}</span>
+      <span className="text-sm font-medium text-[var(--charcoal)]/70">{label}</span>
       <span className="text-right text-sm font-bold text-[var(--charcoal)]">{value}</span>
     </div>
   );
@@ -104,7 +105,7 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -142,7 +143,7 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
             <InfoRow label={t('s1_label_cgt')} value={t('s1_val_cgt')} />
             <InfoRow label={t('s1_label_precompte')} value={t('s1_val_precompte')} />
           </div>
-          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/40">
+          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s1_source')}
           </p>
         </section>
@@ -159,51 +160,51 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-3 py-3 font-bold text-[var(--forest)]">{t('s2_col_fund')}</th>
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/60">{t('s2_col_benchmark')}</th>
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/60">{t('s2_col_category')}</th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/75">{t('s2_col_benchmark')}</th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/75">{t('s2_col_category')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_1y')}</td>
-                  <td className="px-3 py-2 font-semibold text-green-600">{t('s2_fund_1y')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_1y')}</td>
+                  <td className="px-3 py-2 font-semibold text-green-800">{t('s2_fund_1y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_bench_1y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_cat_1y')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_3y')}</td>
-                  <td className="px-3 py-2 font-semibold text-green-600">{t('s2_fund_3y')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_3y')}</td>
+                  <td className="px-3 py-2 font-semibold text-green-800">{t('s2_fund_3y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_bench_3y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_cat_3y')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_5y')}</td>
-                  <td className="px-3 py-2 font-semibold text-amber-600">{t('s2_fund_5y')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_5y')}</td>
+                  <td className="px-3 py-2 font-semibold text-amber-700">{t('s2_fund_5y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_bench_5y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_cat_5y')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_10y')}</td>
-                  <td className="px-3 py-2 font-semibold text-amber-600">{t('s2_fund_10y')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_10y')}</td>
+                  <td className="px-3 py-2 font-semibold text-amber-700">{t('s2_fund_10y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_bench_10y')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s2_cat_10y')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_since')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600">{t('s2_fund_since')}</td>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/40">—</td>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/40">—</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_since')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800">{t('s2_fund_since')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/70">—</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/70">—</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s2_row_rank')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600" colSpan={3}>{t('s2_fund_rank')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s2_row_rank')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800" colSpan={3}>{t('s2_fund_rank')}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-[var(--charcoal)]/40">{t('s2_source')}</p>
+          <p className="mt-2 text-xs text-[var(--charcoal)]/70">{t('s2_source')}</p>
 
           <NeutralCallout>{t('s2_callout')}</NeutralCallout>
 
@@ -247,45 +248,45 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-3 py-3 font-bold text-[var(--forest)]">{t('s4_col_carmignac')}</th>
                   <th className="px-3 py-3 font-bold text-[var(--forest)]">{t('s4_col_etf')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_entry')}</td>
-                  <td className="px-3 py-2 text-amber-600">{t('s4_carm_entry')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_entry')}</td>
+                  <td className="px-3 py-2 text-amber-700">{t('s4_carm_entry')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_entry')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_return')}</td>
-                  <td className="px-3 py-2 font-semibold text-green-600">{t('s4_carm_return')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_return')}</td>
+                  <td className="px-3 py-2 font-semibold text-green-800">{t('s4_carm_return')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_return')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_gross')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_gross')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_carm_gross')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_gross')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_tob')}</td>
-                  <td className="px-3 py-2 text-amber-600">{t('s4_carm_tob')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_tob')}</td>
+                  <td className="px-3 py-2 text-amber-700">{t('s4_carm_tob')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_tob')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_cgt')}</td>
-                  <td className="px-3 py-2 text-amber-600">{t('s4_carm_cgt')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_cgt')}</td>
+                  <td className="px-3 py-2 text-amber-700">{t('s4_carm_cgt')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_cgt')}</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40">
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_row_net_total')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600">{t('s4_carm_net_total')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800">{t('s4_carm_net_total')}</td>
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_etf_net_total')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_row_net_gain')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600">{t('s4_carm_net_gain')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800">{t('s4_carm_net_gain')}</td>
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_etf_net_gain')}</td>
                 </tr>
               </tbody>
@@ -296,45 +297,45 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
 
           {/* Sensitivity table */}
           <div className="mt-10">
-            <p className="mb-3 text-sm font-semibold text-[var(--charcoal)]/60">{t('s4_sens_title')}</p>
+            <p className="mb-3 text-sm font-semibold text-[var(--charcoal)]/75">{t('s4_sens_title')}</p>
             <div className="overflow-x-auto rounded-2xl border border-[var(--warm-tan)]/50">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="bg-[var(--warm-tan)]/10">
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_sens_col_etf_rate')}</th>
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_sens_col_carm_net')}</th>
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_sens_col_etf_net')}</th>
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_sens_col_winner')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_sens_col_etf_rate')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_sens_col_carm_net')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_sens_col_etf_net')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_sens_col_winner')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--warm-tan)]/20">
                   <tr>
                     <td className="px-3 py-2 font-semibold text-[var(--charcoal)]">{t('s4_sens_r1_etf')}</td>
-                    <td className="px-3 py-2 font-semibold text-green-600">{t('s4_sens_r1_carm')}</td>
+                    <td className="px-3 py-2 font-semibold text-green-800">{t('s4_sens_r1_carm')}</td>
                     <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_sens_r1_etfnet')}</td>
-                    <td className="px-3 py-2 font-bold text-green-700">{t('s4_sens_r1_winner')}</td>
+                    <td className="px-3 py-2 font-bold text-green-800">{t('s4_sens_r1_winner')}</td>
                   </tr>
                   <tr className="bg-[var(--warm-white)]/50">
                     <td className="px-3 py-2 font-semibold text-[var(--charcoal)]">{t('s4_sens_r2_etf')}</td>
                     <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_sens_r2_carm')}</td>
-                    <td className="px-3 py-2 font-semibold text-green-600">{t('s4_sens_r2_etfnet')}</td>
-                    <td className="px-3 py-2 font-bold text-green-700">{t('s4_sens_r2_winner')}</td>
+                    <td className="px-3 py-2 font-semibold text-green-800">{t('s4_sens_r2_etfnet')}</td>
+                    <td className="px-3 py-2 font-bold text-green-800">{t('s4_sens_r2_winner')}</td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-semibold text-[var(--charcoal)]">{t('s4_sens_r3_etf')}</td>
                     <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_sens_r3_carm')}</td>
-                    <td className="px-3 py-2 font-semibold text-green-600">{t('s4_sens_r3_etfnet')}</td>
-                    <td className="px-3 py-2 font-bold text-green-700">{t('s4_sens_r3_winner')}</td>
+                    <td className="px-3 py-2 font-semibold text-green-800">{t('s4_sens_r3_etfnet')}</td>
+                    <td className="px-3 py-2 font-bold text-green-800">{t('s4_sens_r3_winner')}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[var(--charcoal)]/40">{t('s4_sens_note1')}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--charcoal)]/40">{t('s4_sens_note2')}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--charcoal)]/40">{t('s4_sens_note3')}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--charcoal)]/70">{t('s4_sens_note1')}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--charcoal)]/70">{t('s4_sens_note2')}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--charcoal)]/70">{t('s4_sens_note3')}</p>
           </div>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_methodology')}
           </p>
         </section>
@@ -379,11 +380,11 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="rounded-xl bg-white/5 p-4">
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_justify_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_justify_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_justify_desc')}</p>
             </div>
             <div className="rounded-xl bg-white/5 p-4">
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_avoid_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_avoid_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_avoid_desc')}</p>
             </div>
           </div>
@@ -406,7 +407,7 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
           <div className="text-center">
             <Link
               href="/analyse-produits"
-              className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+              className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
             >
               {t('cta_back')}
             </Link>
@@ -415,7 +416,7 @@ export default async function CarmignacInvestissementPage({ params }: { params: 
 
         <LastUpdated path="/analyse-produits/carmignac-investissement" />
 
-        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/30">
+        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
 

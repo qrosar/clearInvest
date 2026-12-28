@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import { Analytics } from "@vercel/analytics/react";
 import JsonLd from '@/components/JsonLd';
 import { BASE_CLIENT_NAMESPACES, pickMessages } from '@/lib/i18n/messages';
-import { SITE_URL, absoluteUrl, buildAlternates } from '@/lib/site';
+import { SITE_URL, pageMetadata } from '@/lib/site';
 import '../globals.css';
 
 const playfair = Playfair_Display({
@@ -42,41 +42,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     en: 'Guides, calculator and comparisons for ETF investing in Belgium. Independent, free, no jargon.',
   }
   
-  // Per-locale social card; falls back to the French one for anything unknown.
-  const ogImage = hasLocale(routing.locales, locale)
-    ? `/og-image-${locale}.png`
-    : '/og-image.png';
-
   return {
     metadataBase: new URL(SITE_URL),
-    title: {
-      default: titles[locale as keyof typeof titles] ?? titles.fr,
-      template: '%s | ClearInvest',
-    },
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale),
-    openGraph: {
-      siteName: 'ClearInvest',
-      locale: locale,
-      type: 'website',
-      url: absoluteUrl(locale),
+    // Fallback for any route that doesn't define its own metadata.
+    ...pageMetadata({
+      locale,
+      path: '',
       title: titles[locale as keyof typeof titles] ?? titles.fr,
       description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: titles[locale as keyof typeof titles] ?? titles.fr,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: titles[locale as keyof typeof titles] ?? titles.fr,
-      description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-      images: [ogImage],
-    },
+    }),
     robots: {
       index: true,
       follow: true,

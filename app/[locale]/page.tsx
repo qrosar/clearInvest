@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Hero from '@/components/home/Hero';
 import ToolsGrid from '@/components/home/ToolsGrid';
 import StrategiesPreview from '@/components/home/StrategiesPreview';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -20,11 +20,12 @@ export async function generateMetadata({
     nl: 'Vergelijk ETF\'s en bankproducten, ontdek de beste strategieën en brokers om in België te beleggen.', 
     en: 'Compare ETFs and banking products, discover the best strategies and brokers for investing in Belgium.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, ''),
-  }
+  });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -46,7 +47,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {i > 0 && (
                 <span className="mx-4 hidden h-3 w-px bg-[var(--charcoal)]/20 sm:block" />
               )}
-              <span className="text-xs text-[var(--charcoal)]/55">{item}</span>
+              <span className="text-xs text-[var(--charcoal)]/70">{item}</span>
             </span>
           ))}
         </div>

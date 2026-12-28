@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import StrategiesPage from '@/components/strategies/StrategiesPage';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +19,12 @@ export async function generateMetadata({
     nl: 'Ontdek de beste passieve strategieën aangepast aan de Belgische fiscaliteit.', 
     en: 'Discover the best passive strategies adapted to Belgian taxation.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/strategies',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/strategies'),
-  }
+  });
 }
 
 export default async function StrategiesRoute({ params }: { params: Promise<{ locale: string }> }) {
@@ -45,7 +46,7 @@ export default async function StrategiesRoute({ params }: { params: Promise<{ lo
       {/* Main content */}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <StrategiesPage />
-        <p className="mt-12 text-center text-xs text-[var(--charcoal)]/30">
+        <p className="mt-12 text-center text-xs text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
         <LastUpdated path="/strategies" />

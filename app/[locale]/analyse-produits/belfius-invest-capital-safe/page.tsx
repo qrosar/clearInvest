@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 import { ArticleJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -10,21 +11,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params;
-  const titles = {
-    fr: "Belfius Invest Capital Safe analyse \u2014 4,5\u00a0% de frais pour un rendement de 2,8\u00a0%",
-    nl: "Belfius Invest Capital Safe analyse \u2014 4,5\u00a0% kosten voor 2,8\u00a0% rendement",
-    en: "Belfius Invest Capital Safe Review \u2014 4.5% Entry Costs for a 2.8% Return"
-  }
-  const descriptions = {
-    fr: "Analyse compl\u00e8te de Belfius Invest Capital Safe (Branche 21, Belfius Insurance). 4,5\u00a0% de friction \u00e0 l\u2019entr\u00e9e, 20\u00a0mois pour retrouver sa mise. L\u2019\u00e9cart avec un ETF Monde d\u00e9passe 220\u00a0000\u00a0\u20ac m\u00eame apr\u00e8s cr\u00e9dit de l\u2019exon\u00e9ration CGT.",
-    nl: "Volledige analyse van Belfius Invest Capital Safe (Tak 21, Belfius Insurance). 4,5\u00a0% instapwrijving, 20\u00a0maanden om de kosten terug te verdienen. Het verschil met een wereld-ETF bedraagt meer dan 220\u00a0000\u00a0\u20ac, zelfs na aftrek van de CGT-vrijstelling.",
-    en: "Full review of Belfius Invest Capital Safe (Branch 21, Belfius Insurance). 4.5% entry friction, 20 months to recover costs. The gap with a World ETF exceeds \u20ac220,000 even after full credit for the CGT exemption."
-  }
-  return {
-    title: titles[locale as keyof typeof titles] ?? titles.fr,
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/analyse-produits/belfius-invest-capital-safe'),
-  }
+  const t = await getTranslations({ locale, namespace: 'analyseBelfiusCapitalSafe' });
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits/belfius-invest-capital-safe',
+    title: t('meta_title'),
+    description: t('meta_description'),
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -60,7 +53,7 @@ function Divider() {
 function TldrBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-5">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-600">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-700">{label}</p>
       <p className="text-sm leading-relaxed text-amber-800">{children}</p>
     </div>
   );
@@ -69,7 +62,7 @@ function TldrBox({ label, children }: { label: string; children: React.ReactNode
 function InfoRow({ label, value, valueClassName }: { label: string; value: string; valueClassName?: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--warm-tan)]/20 py-3 last:border-0">
-      <span className="text-sm font-medium text-[var(--charcoal)]/50">{label}</span>
+      <span className="text-sm font-medium text-[var(--charcoal)]/70">{label}</span>
       <span className={`text-right text-sm font-bold ${valueClassName ?? 'text-[var(--charcoal)]'}`}>{value}</span>
     </div>
   );
@@ -94,8 +87,8 @@ function LabelledCallout({
 }) {
   const styles =
     variant === 'amber'
-      ? { wrap: 'border-amber-200 bg-amber-50', label: 'text-amber-600', body: 'text-amber-800' }
-      : { wrap: 'border-[var(--forest)]/20 bg-[var(--sage-pale)]/40', label: 'text-[var(--forest)]/70', body: 'text-[var(--charcoal)]/75' };
+      ? { wrap: 'border-amber-200 bg-amber-50', label: 'text-amber-700', body: 'text-amber-800' }
+      : { wrap: 'border-[var(--forest)]/20 bg-[var(--sage-pale)]/40', label: 'text-[var(--forest)]', body: 'text-[var(--charcoal)]/75' };
   return (
     <div className={`mt-6 rounded-xl border px-5 py-4 ${styles.wrap}`}>
       <p className={`mb-2 text-xs font-bold uppercase tracking-widest ${styles.label}`}>{label}</p>
@@ -118,7 +111,7 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -146,9 +139,9 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <InfoRow label={t('s1_label_type')} value={t('s1_val_type')} />
             <InfoRow label={t('s1_label_insurer')} value={t('s1_val_insurer')} />
             <InfoRow label={t('s1_label_rate')} value={t('s1_val_rate')} />
-            <InfoRow label={t('s1_label_premium_tax')} value={t('s1_val_premium_tax')} valueClassName="text-red-600" />
-            <InfoRow label={t('s1_label_entry')} value={t('s1_val_entry')} valueClassName="text-red-600" />
-            <InfoRow label={t('s1_label_total_friction')} value={t('s1_val_total_friction')} valueClassName="text-red-600" />
+            <InfoRow label={t('s1_label_premium_tax')} value={t('s1_val_premium_tax')} valueClassName="text-red-700" />
+            <InfoRow label={t('s1_label_entry')} value={t('s1_val_entry')} valueClassName="text-red-700" />
+            <InfoRow label={t('s1_label_total_friction')} value={t('s1_val_total_friction')} valueClassName="text-red-700" />
             <InfoRow label={t('s1_label_annual_fees')} value={t('s1_val_annual_fees')} />
             <InfoRow label={t('s1_label_net_return')} value={t('s1_val_net_return')} />
             <InfoRow label={t('s1_label_liquidity')} value={t('s1_val_liquidity')} />
@@ -156,7 +149,7 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <InfoRow label={t('s1_label_pm')} value={t('s1_val_pm')} valueClassName="text-[var(--forest)]" />
           </div>
 
-          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/40">
+          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s1_source')}
           </p>
         </section>
@@ -214,7 +207,7 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-3 py-3 font-bold text-[var(--charcoal)]">{t('s4_table_col1')}</th>
                   <th className="px-3 py-3 font-bold text-[var(--forest)]">{t('s4_table_col2')}</th>
                   <th className="px-3 py-3 font-bold text-blue-700">{t('s4_table_col3')}</th>
@@ -222,19 +215,19 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-3 py-3 text-[var(--charcoal)]/60">{t('s4_table_row1')}</td>
-                  <td className="px-3 py-3 font-medium text-red-600">{t('s4_table_row1_val1')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row1_val2')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row1_val3')}</td>
+                  <td className="px-3 py-3 text-[var(--charcoal)]/75">{t('s4_table_row1')}</td>
+                  <td className="px-3 py-3 font-medium text-red-700">{t('s4_table_row1_val1')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row1_val2')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row1_val3')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-3 text-[var(--charcoal)]/60">{t('s4_table_row2')}</td>
+                  <td className="px-3 py-3 text-[var(--charcoal)]/75">{t('s4_table_row2')}</td>
                   <td className="px-3 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row2_val1')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row2_val2')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row2_val3')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row2_val2')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row2_val3')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-3 text-[var(--charcoal)]/60">{t('s4_table_row3')}</td>
+                  <td className="px-3 py-3 text-[var(--charcoal)]/75">{t('s4_table_row3')}</td>
                   <td className="px-3 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row3_val1')}</td>
                   <td className="px-3 py-3 font-medium text-[var(--forest)]">{t('s4_table_row3_val2')}</td>
                   <td className="px-3 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row3_val3')}</td>
@@ -243,19 +236,19 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
                   <td className="px-3 py-4 font-bold text-[var(--charcoal)]">{t('s4_table_row4')}</td>
                   <td className="px-3 py-4 font-bold text-[var(--charcoal)]">{t('s4_table_row4_val1')}</td>
                   <td className="px-3 py-4 font-bold text-[var(--forest)]">{t('s4_table_row4_val2')}</td>
-                  <td className="px-3 py-4 font-bold text-green-700">{t('s4_table_row4_val3')}</td>
+                  <td className="px-3 py-4 font-bold text-green-800">{t('s4_table_row4_val3')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-3 text-[var(--charcoal)]/60">{t('s4_table_row5')}</td>
-                  <td className="px-3 py-3 font-medium text-red-600">{t('s4_table_row5_val1')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row5_val2')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row5_val3')}</td>
+                  <td className="px-3 py-3 text-[var(--charcoal)]/75">{t('s4_table_row5')}</td>
+                  <td className="px-3 py-3 font-medium text-red-700">{t('s4_table_row5_val1')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row5_val2')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row5_val3')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-3 text-[var(--charcoal)]/60">{t('s4_table_row6')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row6_val1')}</td>
-                  <td className="px-3 py-3 font-medium text-red-600">{t('s4_table_row6_val2')}</td>
-                  <td className="px-3 py-3 font-medium text-green-600">{t('s4_table_row6_val3')}</td>
+                  <td className="px-3 py-3 text-[var(--charcoal)]/75">{t('s4_table_row6')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row6_val1')}</td>
+                  <td className="px-3 py-3 font-medium text-red-700">{t('s4_table_row6_val2')}</td>
+                  <td className="px-3 py-3 font-medium text-green-800">{t('s4_table_row6_val3')}</td>
                 </tr>
               </tbody>
             </table>
@@ -269,7 +262,7 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <p className="text-sm font-semibold italic text-[var(--charcoal)]/70">{t('s4_bridge')}</p>
           </div>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_methodology_note')}
           </p>
 
@@ -295,31 +288,31 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s5_table_col1')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--forest)]">{t('s5_table_col2')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s5_table_row1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s5_table_row1_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s5_table_row1_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s5_table_row1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s5_table_row1_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s5_table_row1_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s5_table_row2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s5_table_row2')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s5_table_row2_val1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--forest)]">{t('s5_table_row2_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s5_table_row3')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s5_table_row3')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s5_table_row3_val1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--forest)]">{t('s5_table_row3_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s5_table_row4')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s5_table_row4_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s5_table_row4_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s5_table_row4')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s5_table_row4_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s5_table_row4_val2')}</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40 bg-[var(--sage-pale)]/30">
                   <td className="px-4 py-4 font-bold text-[var(--charcoal)]">{t('s5_table_row5')}</td>
@@ -328,7 +321,7 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s5_table_row6')}</td>
-                  <td className="px-4 py-3 font-bold text-[var(--charcoal)]/60">{t('s5_table_row6_val1')}</td>
+                  <td className="px-4 py-3 font-bold text-[var(--charcoal)]/75">{t('s5_table_row6_val1')}</td>
                   <td className="px-4 py-3 font-bold text-[var(--forest)]">{t('s5_table_row6_val2')}</td>
                 </tr>
               </tbody>
@@ -339,11 +332,11 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
             <p className="text-sm font-bold text-[var(--forest)]">{t('s5_callout')}</p>
           </div>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s5_methodology')}
           </p>
 
-          <p className="mt-6 text-sm leading-relaxed text-[var(--charcoal)]/55">
+          <p className="mt-6 text-sm leading-relaxed text-[var(--charcoal)]/70">
             {t('s5_xref')}{' '}
             <Link
               href="/analyse-produits/ethias-savings-21"
@@ -380,11 +373,11 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wide text-white/50">{t('s6_case_legit_title')}</p>
+              <p className="text-sm font-bold uppercase tracking-wide text-white/70">{t('s6_case_legit_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_case_legit_desc')}</p>
             </div>
             <div>
-              <p className="text-sm font-bold uppercase tracking-wide text-white/50">{t('s6_avoid_title')}</p>
+              <p className="text-sm font-bold uppercase tracking-wide text-white/70">{t('s6_avoid_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_avoid_desc')}</p>
             </div>
           </div>
@@ -406,16 +399,17 @@ export default async function BelfiusCapitalSafeAnalysisPage({ params }: { param
           <div className="text-center">
             <Link
               href="/analyse-produits"
-              className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+              className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
             >
               {t('cta_tertiary')}
             </Link>
           </div>
         </div>
 
+        <Sources path="/analyse-produits/belfius-invest-capital-safe" />
         <LastUpdated path="/analyse-produits/belfius-invest-capital-safe" />
 
-        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/30">
+        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
 

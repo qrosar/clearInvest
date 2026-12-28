@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +20,12 @@ export async function generateMetadata({
     nl: 'Ontdek de structurele voordelen van ETF\'s ten opzichte van bankfondsen: kosten, diversificatie en prestaties.', 
     en: 'Discover the structural advantages of ETFs compared to banking funds: fees, diversification and performance.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/comprendre/etf',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/comprendre/etf'),
-  }
+  });
 }
 
 // ── Reusable editorial primitives ─────────────────────────────────────────────
@@ -60,7 +62,7 @@ function BulletList({ items }: { items: string[] }) {
 function HandicapBlock({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-xl border-l-4 border-[var(--warm-tan)] bg-[var(--warm-white)] px-5 py-4">
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+      <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
         {label}
       </p>
       <p className="mt-1 font-heading text-lg font-semibold text-[var(--charcoal)]">{title}</p>
@@ -86,7 +88,7 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -101,7 +103,7 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
 
         {/* Glossary prompt */}
-        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/45">
+        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/70">
           {tc('glossaryPrompt')}{' '}
           <Link href="/ressources/glossaire" className="text-[var(--forest)] underline-offset-2 hover:underline">
             {tc('glossaryLink')}
@@ -126,30 +128,30 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
 
           {/* Comparison card */}
           <div className="mt-6 rounded-2xl bg-[var(--forest)] p-6 text-[var(--warm-white)] md:p-8">
-            <p className="text-sm font-semibold uppercase tracking-widest text-white/50">
+            <p className="text-sm font-semibold uppercase tracking-widest text-white/70">
               {t('sim_label')}
             </p>
             <div className="mt-5 space-y-4">
               <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
                   <p className="text-sm font-medium text-white/80">{t('etf_name')}</p>
-                  <p className="mt-0.5 text-[11px] text-white/45">{t('etf_detail')}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{t('etf_detail')}</p>
                 </div>
                 <p className="flex-shrink-0 font-heading text-2xl font-bold">{t('etf_value')}</p>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
                   <p className="text-sm font-medium text-white/80">{t('fund_name')}</p>
-                  <p className="mt-0.5 text-[11px] text-white/45">{t('fund_detail')}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{t('fund_detail')}</p>
                 </div>
-                <p className="flex-shrink-0 font-heading text-2xl font-bold text-white/60">{t('fund_value')}</p>
+                <p className="flex-shrink-0 font-heading text-2xl font-bold text-white/70">{t('fund_value')}</p>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <p className="text-sm font-semibold text-[var(--amber-light)]">{t('diff_label')}</p>
                 <p className="flex-shrink-0 font-heading text-2xl font-bold text-[var(--amber-light)]">{t('diff_value')}</p>
               </div>
             </div>
-            <p className="mt-5 text-[11px] leading-relaxed text-white/35">
+            <p className="mt-5 text-xs leading-relaxed text-white/70">
               {t('sim_note')}
             </p>
           </div>
@@ -243,7 +245,7 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
 
           {/* Comparison */}
           <div className="mt-6 rounded-2xl bg-[var(--forest)] p-6 text-[var(--warm-white)] md:p-8">
-            <p className="text-sm font-semibold uppercase tracking-widest text-white/50">
+            <p className="text-sm font-semibold uppercase tracking-widest text-white/70">
               {t('s7_comparison_intro')}
             </p>
           </div>
@@ -258,7 +260,7 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
           <p className="font-heading text-xl font-semibold text-[var(--charcoal)]">
             {t('cta_title')}
           </p>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/55">
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/70">
             {t('cta_subtitle')}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -285,13 +287,14 @@ export default async function EtfGuidePage({ params }: { params: Promise<{ local
           </div>
         </section>
 
+        <Sources path="/comprendre/etf" />
         <LastUpdated path="/comprendre/etf" />
 
         {/* Back link */}
         <div className="mt-6 text-center">
           <Link
             href="/comprendre"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

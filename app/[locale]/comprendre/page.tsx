@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -18,17 +18,18 @@ export async function generateMetadata({
     nl: 'Drie heldere gidsen om de juiste beleggingsbeslissingen te nemen in België, zonder jargon.', 
     en: 'Three clear guides to make the right investment decisions in Belgium, without jargon.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/comprendre',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/comprendre'),
-  }
+  });
 }
 
 const CARD_HREFS = [
   { href: '/comprendre/etf',              icon: '📈', tagClass: 'bg-amber-100 text-amber-700',                          titleKey: 'card1_title', descKey: 'card1_desc', tagKey: 'card1_tag' },
-  { href: '/comprendre/produits-bancaires', icon: '🏦', tagClass: 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/60', titleKey: 'card2_title', descKey: 'card2_desc', tagKey: 'card2_tag' },
-  { href: '/comprendre/fiscalite',         icon: '📋', tagClass: 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/60', titleKey: 'card3_title', descKey: 'card3_desc', tagKey: 'card3_tag' },
+  { href: '/comprendre/produits-bancaires', icon: '🏦', tagClass: 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/75', titleKey: 'card2_title', descKey: 'card2_desc', tagKey: 'card2_tag' },
+  { href: '/comprendre/fiscalite',         icon: '📋', tagClass: 'bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/75', titleKey: 'card3_title', descKey: 'card3_desc', tagKey: 'card3_tag' },
 ] as const;
 
 export default async function ComprendrePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -60,19 +61,19 @@ export default async function ComprendrePage({ params }: { params: Promise<{ loc
             >
               <div className="flex items-start justify-between">
                 <span className="text-3xl">{icon}</span>
-                <span className="translate-x-0 text-[var(--charcoal)]/30 transition-transform duration-300 group-hover:translate-x-1.5">
+                <span className="translate-x-0 text-[var(--charcoal)]/70 transition-transform duration-300 group-hover:translate-x-1.5">
                   →
                 </span>
               </div>
               <div className="mt-4">
-                <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase leading-none ${tagClass}`}>
+                <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase leading-none ${tagClass}`}>
                   {t(tagKey)}
                 </span>
               </div>
               <h2 className="mt-3 font-heading text-lg font-semibold text-[var(--charcoal)]">
                 {t(titleKey)}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
                 {t(descKey)}
               </p>
             </Link>
@@ -80,7 +81,7 @@ export default async function ComprendrePage({ params }: { params: Promise<{ loc
         </div>
 
         {/* Disclaimer */}
-        <p className="mt-12 text-center text-xs text-[var(--charcoal)]/30">
+        <p className="mt-12 text-center text-xs text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
       </div>

@@ -240,7 +240,7 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-common',
     provider: 'AG Insurance',
-    defaultRate: 0.031,
+    defaultRate: 0.0325,
     rateEditable: true,
     color: '#e8a94a',
     taxConfig: {
@@ -260,7 +260,7 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'Ethias',
-    defaultRate: 0.029,
+    defaultRate: 0.035,
     rateEditable: true,
     color: '#c86820',
     taxConfig: {
@@ -279,7 +279,7 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'Ethias',
-    defaultRate: 0.029,
+    defaultRate: 0.035,
     rateEditable: true,
     color: '#b05818',
     taxConfig: {
@@ -298,7 +298,7 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'BNP Paribas Fortis',
-    defaultRate: 0.0310,
+    defaultRate: 0.0325,
     rateEditable: true,
     color: '#1a4a8a',
     taxConfig: {
@@ -767,7 +767,7 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'AG Insurance',
-    defaultRate: 0.0300,
+    defaultRate: 0.0315,
     rateEditable: true,
     color: '#8a6a2a',
     taxConfig: {

@@ -24,6 +24,14 @@ function fmt(v: number): string {
   return `${sign}${(v * 100).toFixed(1)}%`;
 }
 
+// Same scale as colorFor(), darkened: the bar shades are too light to read as
+// small text (3.5:1 and below).
+function textColorFor(v: number): string {
+  if (v >= 0.10) return '#256b31';
+  if (v >= 0.00) return '#3f6b2a';
+  return '#a93226';
+}
+
 function colorFor(v: number): string {
   if (v >= 0.18) return 'var(--forest)';
   if (v >= 0.10) return '#2d7a3a';
@@ -37,11 +45,11 @@ function ReturnPill({ label, value }: { label: string; value: number }) {
     <div className="flex flex-col items-center gap-0.5">
       <span
         className="text-[13px] font-bold tabular-nums leading-none"
-        style={{ color: colorFor(value) }}
+        style={{ color: textColorFor(value) }}
       >
         {fmt(value)}
       </span>
-      <span className="text-[9px] font-medium uppercase tracking-wide text-[var(--charcoal)]/40 leading-none">
+      <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--charcoal)]/70 leading-none">
         {label}
       </span>
     </div>
@@ -63,7 +71,7 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
 
     return (
       <div className="mt-4 rounded-xl border border-[var(--warm-tan)]/40 bg-[var(--warm-cream,#faf6ef)] px-3 py-2.5">
-        <p className="mb-2 text-[9px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
           {t('title_card')}
         </p>
         <div className="grid grid-cols-4 divide-x divide-[var(--warm-tan)]/40">
@@ -71,16 +79,16 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
             <ReturnPill key={key} label={tDyn(labelKey)} value={returns[key]} />
           ))}
         </div>
-        <p className="mt-2 text-[8px] leading-relaxed text-[var(--charcoal)]/30">
+        <p className="mt-2 text-[11px] leading-relaxed text-[var(--charcoal)]/70">
           {t('disclaimer_card', { source: sourcePrefix })}
         </p>
         {returns.estimated && (
-          <p className="mt-1 text-[8px] leading-relaxed text-[var(--charcoal)]/25 italic">
+          <p className="mt-1 text-[11px] leading-relaxed text-[var(--charcoal)]/70 italic">
             {t('disclaimer_estimated')}
           </p>
         )}
         {returns.netOfFees && (
-          <p className="mt-1 text-[8px] leading-relaxed text-[var(--charcoal)]/25 italic">
+          <p className="mt-1 text-[11px] leading-relaxed text-[var(--charcoal)]/70 italic">
             {t('disclaimer_net_of_fees')}
           </p>
         )}
@@ -97,7 +105,7 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
         <h3 className="text-sm font-bold text-[var(--charcoal)]">
           {t('title_detail')}
         </h3>
-        <span className="text-[10px] text-[var(--charcoal)]/40">
+        <span className="text-[11px] text-[var(--charcoal)]/70">
           {t('subtitle_detail')}
         </span>
       </div>
@@ -108,7 +116,7 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
           const barWidth = max > 0 ? Math.max(4, (value / max) * 100) : 4;
           return (
             <div key={key} className="flex items-center gap-3">
-              <span className="w-12 shrink-0 text-right text-[10px] font-semibold text-[var(--charcoal)]/50">
+              <span className="w-12 shrink-0 text-right text-[11px] font-semibold text-[var(--charcoal)]/70">
                 {tDyn(labelKey)}
               </span>
               <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-[var(--warm-tan)]/25">
@@ -123,7 +131,7 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
               </div>
               <span
                 className="w-14 shrink-0 text-right text-[13px] font-bold tabular-nums"
-                style={{ color: colorFor(value) }}
+                style={{ color: textColorFor(value) }}
               >
                 {fmt(value)}
               </span>
@@ -132,16 +140,16 @@ export default function StrategyReturnsBar({ strategyId, variant = 'card' }: Pro
         })}
       </div>
 
-      <p className="mt-4 text-[9px] leading-relaxed text-[var(--charcoal)]/35">
+      <p className="mt-4 text-[11px] leading-relaxed text-[var(--charcoal)]/70">
         {t('disclaimer_detail', { source: translatedSource })}
       </p>
       {returns.estimated && (
-        <p className="mt-1 text-[9px] leading-relaxed text-[var(--charcoal)]/30 italic">
+        <p className="mt-1 text-[11px] leading-relaxed text-[var(--charcoal)]/70 italic">
           {t('disclaimer_estimated')}
         </p>
       )}
       {returns.netOfFees && (
-        <p className="mt-1 text-[9px] leading-relaxed text-[var(--charcoal)]/30 italic">
+        <p className="mt-1 text-[11px] leading-relaxed text-[var(--charcoal)]/70 italic">
           {t('disclaimer_net_of_fees')}
         </p>
       )}
