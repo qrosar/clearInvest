@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +19,12 @@ export async function generateMetadata({
     nl: 'Stapsgewijze gids voor het plaatsen van uw eerste beursorder: ISIN, ordertype en controles.', 
     en: 'Step-by-step guide to placing your first stock market order: ISIN, order type and checks.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/ressources/premier-achat',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/ressources/premier-achat'),
-  }
+  });
 }
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
@@ -80,7 +81,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -108,7 +109,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
                   <span className="mt-0.5 flex-shrink-0 text-[var(--forest)]">✓</span>
                   <div>
                     <span className="font-medium text-[var(--charcoal)]">{label}</span>
-                    <span className="text-sm text-[var(--charcoal)]/60"> — {desc}</span>
+                    <span className="text-sm text-[var(--charcoal)]/75"> — {desc}</span>
                   </div>
                 </div>
               ))}
@@ -125,7 +126,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
             </p>
 
             <div className="rounded-xl border border-[var(--forest)]/25 bg-[var(--forest)]/5 p-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--forest)]/70">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--forest)]">
                 {t('s2_isin_label')}
               </p>
               <div className="divide-y divide-[var(--warm-tan)]/40">
@@ -133,9 +134,9 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
                   <div key={isin} className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
                     <div>
                       <span className="font-mono text-sm font-semibold text-[var(--forest)]">{ticker}</span>
-                      <span className="ml-2 text-xs text-[var(--charcoal)]/55">{name}</span>
+                      <span className="ml-2 text-xs text-[var(--charcoal)]/70">{name}</span>
                     </div>
-                    <span className="flex-shrink-0 font-mono text-xs text-[var(--charcoal)]/50">{isin}</span>
+                    <span className="flex-shrink-0 font-mono text-xs text-[var(--charcoal)]/70">{isin}</span>
                   </div>
                 ))}
               </div>
@@ -158,16 +159,16 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
               <div className="rounded-lg border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-4 py-3">
                 <p className="font-medium text-[var(--charcoal)]">
                   {t('s3_market_title')}{' '}
-                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/50">{t('s3_market_subtitle')}</span>
+                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/70">{t('s3_market_subtitle')}</span>
                 </p>
-                <p className="mt-1 text-sm text-[var(--charcoal)]/65">{t('s3_market_desc')}</p>
+                <p className="mt-1 text-sm text-[var(--charcoal)]/75">{t('s3_market_desc')}</p>
               </div>
               <div className="rounded-lg border border-[var(--forest)]/30 bg-[var(--forest)]/5 px-4 py-3">
                 <p className="font-medium text-[var(--forest)]">
                   {t('s3_limit_title')}{' '}
-                  <span className="ml-1 text-xs font-normal text-[var(--forest)]/50">{t('s3_limit_subtitle')}</span>
+                  <span className="ml-1 text-xs font-normal text-[var(--forest)]">{t('s3_limit_subtitle')}</span>
                 </p>
-                <p className="mt-1 text-sm text-[var(--charcoal)]/65">{t('s3_limit_desc')}</p>
+                <p className="mt-1 text-sm text-[var(--charcoal)]/75">{t('s3_limit_desc')}</p>
               </div>
             </div>
 
@@ -190,7 +191,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
                   <span className="mt-0.5 flex-shrink-0 font-bold text-[var(--forest)]">✓</span>
                   <div>
                     <span className="font-medium text-[var(--charcoal)]">{label}</span>
-                    <p className="mt-0.5 text-sm text-[var(--charcoal)]/60">{desc}</p>
+                    <p className="mt-0.5 text-sm text-[var(--charcoal)]/75">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -244,7 +245,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
               </Link>
               <Link
                 href="/questions"
-                className="text-sm text-[var(--charcoal)]/50 transition-colors hover:text-[var(--charcoal)]"
+                className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
               >
                 {t('cta_back_questions')}
               </Link>
@@ -252,7 +253,7 @@ export default async function PremierAchatPage({ params }: { params: Promise<{ l
           </div>
 
           {/* Disclaimer */}
-          <p className="mt-10 text-center text-xs text-[var(--charcoal)]/35">
+          <p className="mt-10 text-center text-xs text-[var(--charcoal)]/70">
             {t('disclaimer')}
           </p>
 

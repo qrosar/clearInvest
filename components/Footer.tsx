@@ -36,7 +36,7 @@ export default function Footer() {
   }
 
   const linkClass =
-    'text-sm text-[var(--sage-light)]/70 transition-colors hover:text-[var(--warm-white)] hover:underline underline-offset-2';
+    'text-sm text-[var(--sage-light)]/90 transition-colors hover:text-[var(--warm-white)] hover:underline underline-offset-2';
 
   return (
     <footer className="bg-[var(--forest-deep)]">
@@ -49,16 +49,16 @@ export default function Footer() {
           <Link href="/" className="font-heading text-xl font-semibold text-[var(--warm-white)]">
             Clear<span className="text-[var(--sage)]">Invest</span>
           </Link>
-          <p className="mt-3 max-w-[220px] text-sm leading-relaxed text-[var(--sage-light)]/60">
+          <p className="mt-3 max-w-[220px] text-sm leading-relaxed text-[var(--sage-light)]/90">
             {t('tagline')}
           </p>
         </div>
 
         {/* Center — link columns */}
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {/* Outils */}
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/40">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/90">
               {t('col_tools')}
             </p>
             <ul className="space-y-3">
@@ -74,7 +74,7 @@ export default function Footer() {
 
           {/* Apprendre */}
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/40">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/90">
               {t('col_learn')}
             </p>
             <ul className="space-y-3">
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Ressources */}
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/40">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/90">
               {t('col_ressources')}
             </p>
             <ul className="space-y-3">
@@ -107,7 +107,7 @@ export default function Footer() {
 
         {/* Right — language switcher */}
         <div className="md:text-right">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/40">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[var(--sage-light)]/90">
             {t('col_lang')}
           </p>
           <div className="flex items-center gap-1 md:justify-end">
@@ -121,7 +121,7 @@ export default function Footer() {
                   className={`text-sm uppercase transition-colors hover:text-[var(--warm-white)] ${
                     locale === loc
                       ? 'font-bold text-[var(--warm-white)]'
-                      : 'text-[var(--sage-light)]/50'
+                      : 'text-[var(--sage-light)]/90'
                   }`}
                 >
                   {loc}
@@ -135,7 +135,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-[var(--sage)]/10 bg-[var(--forest-deep)] px-6 py-5">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-xs text-[var(--sage-light)]/40 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-xs text-[var(--sage-light)]/90 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span>{t('copyright')}</span>
             <Link href="/mentions-legales" className="transition-colors hover:text-[var(--sage-light)]">

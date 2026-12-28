@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +20,12 @@ export async function generateMetadata({
     nl: 'Spaarrekeningen, kasbons, tak 21 en pensioensparen: hoe ze echt werken.', 
     en: 'Savings accounts, savings bonds, branch 21 and pension savings: how they really work.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/comprendre/produits-bancaires',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/comprendre/produits-bancaires'),
-  }
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -96,7 +98,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -111,7 +113,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
 
         {/* Glossary prompt */}
-        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/45">
+        <p className="mb-10 text-right text-sm text-[var(--charcoal)]/70">
           {tc('glossaryPrompt')}{' '}
           <Link href="/ressources/glossaire" className="text-[var(--forest)] underline-offset-2 hover:underline">
             {tc('glossaryLink')}
@@ -133,7 +135,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
 
           {/* Fiscal highlight */}
           <div className="mt-6 rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
               {t('s1_fiscal_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/70">
@@ -142,7 +144,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           </div>
 
           <div className="mt-6 rounded-xl border border-[var(--forest)]/20 bg-[var(--sage-pale)] px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--forest)]/60">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--forest)]">
               {t('s1_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/70">
@@ -165,7 +167,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <NumberedPoint n="2" title={t('s2_pt2_title')}>{t('s2_pt2_body')}</NumberedPoint>
 
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-700/70">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-800">
               {t('s2_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-amber-900/75">{t('s2_verdict_p1')}</p>
@@ -180,7 +182,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
         <section>
           <SectionHeading>
             {t('s3_title')}{' '}
-            <span className="text-base font-normal text-[var(--charcoal)]/45">{t('s3_title_sub')}</span>
+            <span className="text-base font-normal text-[var(--charcoal)]/70">{t('s3_title_sub')}</span>
           </SectionHeading>
           <Body>{t('s3_p1')}</Body>
           <BulletList items={[t('s3_bullet1'), t('s3_bullet2'), t('s3_bullet3')]} />
@@ -189,7 +191,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
 
           {/* Concrete example */}
           <div className="mt-6 rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
               {t('s3_example_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/70">
@@ -198,7 +200,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           </div>
 
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-700/70">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-800">
               {t('s3_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-amber-900/75">{t('s3_verdict_p1')}</p>
@@ -224,7 +226,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
 
           {/* Ceiling highlight */}
           <div className="mt-6 rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
               {t('s_lt_ceil_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/70">
@@ -243,7 +245,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <Body>{t('s_lt_mortgage_p3')}</Body>
 
           {/* Fiscal structure */}
-          <p className="mt-8 text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">
+          <p className="mt-8 text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">
             {t('s_lt_fiscal_label')}
           </p>
           <NumberedPoint n="1" title={t('s_lt_pt1_title')}>{t('s_lt_pt1_body')}</NumberedPoint>
@@ -252,7 +254,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
 
           {/* Math callout */}
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-700/70">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-800">
               {t('s_lt_math_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-amber-900/75">{t('s_lt_math_p1')}</p>
@@ -269,7 +271,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
 
           {/* Verdict */}
           <div className="mt-6 rounded-xl border border-[var(--forest)]/20 bg-[var(--sage-pale)] px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--forest)]/60">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--forest)]">
               {t('s_lt_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/70">{t('s_lt_verdict_p1')}</p>
@@ -286,15 +288,15 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <Body>{t('s4_p1')}</Body>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">{t('s4_opt1_label')}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">{t('s4_opt1_label')}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--charcoal)]/70">{t('s4_opt1_text')}</p>
             </div>
             <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/35">{t('s4_opt2_label')}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--charcoal)]/70">{t('s4_opt2_label')}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--charcoal)]/70">{t('s4_opt2_text')}</p>
             </div>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_threshold')}
           </p>
           <Body>{t('s4_p2')}</Body>
@@ -304,7 +306,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <NumberedPoint n="3" title={t('s4_pt3_title')}>{t('s4_pt3_body')}</NumberedPoint>
 
           <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-700/70">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-800">
               {t('s4_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-amber-900/75">{t('s4_verdict_p1')}</p>
@@ -324,13 +326,13 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <Body>{t('s5_p2')}</Body>
 
           <blockquote className="mt-8 border-l-4 border-[var(--warm-tan)] pl-5">
-            <p className="font-heading text-lg italic leading-relaxed text-[var(--charcoal)]/65">
+            <p className="font-heading text-lg italic leading-relaxed text-[var(--charcoal)]/75">
               &laquo;&nbsp;{t('s5_quote')}&nbsp;&raquo;
             </p>
           </blockquote>
 
           <div className="mt-8 rounded-xl border border-red-200 bg-red-50 px-5 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-red-700/70">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-red-700">
               {t('s5_verdict_label')}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-red-900/75">{t('s5_verdict_p1')}</p>
@@ -346,7 +348,7 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           <p className="font-heading text-xl font-semibold text-[var(--charcoal)]">
             {t('cta_title')}
           </p>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/55">
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--charcoal)]/70">
             {t('cta_subtitle')}
           </p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -367,13 +369,14 @@ export default async function ProduitsBancairesPage({ params }: { params: Promis
           </div>
         </section>
 
+        <Sources path="/comprendre/produits-bancaires" />
         <LastUpdated path="/comprendre/produits-bancaires" />
 
         {/* Back link */}
         <div className="mt-6 text-center">
           <Link
             href="/comprendre"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

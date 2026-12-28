@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import FaqList from './FaqList';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import { FaqJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -21,11 +21,12 @@ export async function generateMetadata({
     nl: 'Vind antwoorden op uw vragen over risico, brokers, fiscaliteit en ETF-strategieën in België.', 
     en: 'Find answers to your questions about risk, brokers, taxation and ETF strategies in Belgium.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/questions',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/questions'),
-  }
+  });
 }
 
 export default async function QuestionsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -40,7 +41,7 @@ export default async function QuestionsPage({ params }: { params: Promise<{ loca
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -58,7 +59,7 @@ export default async function QuestionsPage({ params }: { params: Promise<{ loca
 
         {/* Footer */}
         <div className="mt-16 border-t border-[var(--warm-tan)]/40 pt-10 text-center">
-          <p className="text-sm text-[var(--charcoal)]/60">
+          <p className="text-sm text-[var(--charcoal)]/75">
             {t('footer_suggest')}{' '}
             <a
               href="mailto:contact@clearinvest.be"
@@ -67,7 +68,7 @@ export default async function QuestionsPage({ params }: { params: Promise<{ loca
               {t('footer_suggest_link')}
             </a>
           </p>
-          <p className="mt-4 text-xs leading-relaxed text-[var(--charcoal)]/35">
+          <p className="mt-4 text-xs leading-relaxed text-[var(--charcoal)]/70">
             {t('footer_disclaimer')}
           </p>
         </div>
@@ -78,7 +79,7 @@ export default async function QuestionsPage({ params }: { params: Promise<{ loca
         <div className="mt-6 text-center">
           <Link
             href="/"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

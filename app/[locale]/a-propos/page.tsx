@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +19,12 @@ export async function generateMetadata({
     nl: 'Ontdek wie er achter ClearInvest zit en waarom we pleiten voor onafhankelijk passief beleggen.', 
     en: 'Discover who is behind ClearInvest and why we advocate for independent passive investing.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/a-propos',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/a-propos'),
-  }
+  });
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -47,7 +48,7 @@ export default async function AProposPage({ params }: { params: Promise<{ locale
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -100,7 +101,7 @@ export default async function AProposPage({ params }: { params: Promise<{ locale
         <div className="mt-8 border-t border-[var(--warm-tan)]/40 pt-6">
           <Link
             href="/"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

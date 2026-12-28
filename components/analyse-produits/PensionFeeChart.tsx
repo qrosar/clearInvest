@@ -91,7 +91,7 @@ function CustomTooltip({ active, payload, label, lineALabel, lineBLabel }: Custo
         return (
           <div key={entry.dataKey ?? i} className="flex items-center gap-2 py-0.5">
             <span className="h-2 w-2 rounded-full flex-shrink-0" style={{ backgroundColor: entry.color }} />
-            <span className="text-[var(--charcoal)]/60">{name}</span>
+            <span className="text-[var(--charcoal)]/75">{name}</span>
             <span className="ml-auto font-semibold text-[var(--charcoal)]">
               {(entry.value ?? 0).toLocaleString('fr-BE')} €
             </span>
@@ -183,7 +183,7 @@ export default function PensionFeeChart({
         </LineChart>
       </ResponsiveContainer>
 
-      <p className="mt-2 text-center text-xs italic text-[var(--charcoal)]/40">
+      <p className="mt-2 text-center text-xs italic text-[var(--charcoal)]/70">
         {t('chart_caption')}{' '}
         <span className="not-italic">{t('chart_disclaimer')}</span>
       </p>

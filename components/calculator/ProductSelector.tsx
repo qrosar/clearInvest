@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Tooltip from '@/components/ui/Tooltip';
 import type { Product } from '@/lib/calculator/products';
 import CustomProductForm from './CustomProductForm';
 import NumberField from './NumberField';
@@ -82,56 +82,15 @@ export interface Props {
   onAddCustom: (product: Product) => void;
 }
 
-// ── Chip tooltip ──────────────────────────────────────────────────────────────
-
-function ChipNoteTooltip({ text }: { text: string }) {
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-  const ref = useRef<HTMLSpanElement>(null);
-  return (
-    <>
-      <span
-        ref={ref}
-        onMouseEnter={() => {
-          if (!ref.current) return;
-          const r = ref.current.getBoundingClientRect();
-          setPos({ x: r.left + r.width / 2, y: r.top });
-        }}
-        onMouseLeave={() => setPos(null)}
-        className="flex h-3 w-3 flex-shrink-0 cursor-default select-none items-center justify-center rounded-full border border-[var(--charcoal)]/20 text-[8px] leading-none text-[var(--charcoal)]/35"
-      >
-        i
-      </span>
-      {pos && createPortal(
-        <div
-          role="tooltip"
-          style={{
-            position: 'fixed',
-            left: `${pos.x}px`,
-            top: `${pos.y - 8}px`,
-            transform: 'translate(-50%, -100%)',
-            zIndex: 9999,
-            maxWidth: 'min(260px, calc(100vw - 2rem))',
-          }}
-          className="pointer-events-none rounded-lg bg-[var(--charcoal)] px-3 py-2 text-[11px] leading-relaxed text-white shadow-xl"
-        >
-          {text}
-          <span aria-hidden style={{ position: 'absolute', left: '50%', top: '100%', transform: 'translateX(-50%)', width: 0, height: 0, borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop: '5px solid var(--charcoal)' }} />
-        </div>,
-        document.body
-      )}
-    </>
-  );
-}
-
 // ── Key stat helper ───────────────────────────────────────────────────────────
 
-function keyStat(product: Product): string {
+function keyStat(product: Product, perYear: string): string {
   if (product.subcategory === 'active-fund') {
     const ter = product.taxConfig?.annualFee;
-    if (ter) return `TER ${(ter * 100).toFixed(2)}%/an`;
+    if (ter) return `TER ${(ter * 100).toFixed(2)}%${perYear}`;
   }
   if (product.defaultRate != null) {
-    return `${(product.defaultRate * 100).toFixed(2)}%/an`;
+    return `${(product.defaultRate * 100).toFixed(2)}%${perYear}`;
   }
   return 'N/D';
 }
@@ -190,19 +149,19 @@ export default function ProductSelector({
                 <span className="h-2 w-2 flex-shrink-0 rounded-full" style={{ backgroundColor: product.color }} />
                 <span className="font-medium text-[var(--charcoal)]">{name}</span>
                 {product.isCustom && (
-                  <span className="rounded bg-[#f5d49a] px-1 py-0.5 text-[9px] font-bold uppercase text-[#5a3e00]">
+                  <span className="rounded bg-[#f5d49a] px-1 py-0.5 text-[11px] font-bold uppercase text-[#5a3e00]">
                     {t('badge_custom')}
                   </span>
                 )}
                 {product.monthlyContributionCap !== undefined && monthlyContribution > product.monthlyContributionCap && (
-                  <span className="rounded bg-[#fef3c7] px-1 py-0.5 text-[9px] font-semibold text-[#92400e]">
+                  <span className="rounded bg-[#fef3c7] px-1 py-0.5 text-[11px] font-semibold text-[#92400e]">
                     {t('contribution_cap_warning')}
                   </span>
                 )}
                 {/* p_* notes are top-level namespaces, so they resolve through
                     the root translator rather than 'calculator'. */}
                 {product.contributionCapNote && (
-                  <ChipNoteTooltip text={tdDyn(product.contributionCapNote)} />
+                  <Tooltip text={tdDyn(product.contributionCapNote)} />
                 )}
                 {product.rateEditable && (
                   <div className="flex items-center gap-0.5" onClick={e => e.stopPropagation()}>
@@ -217,14 +176,15 @@ export default function ProductSelector({
                         text-xs font-medium text-[var(--charcoal)] focus:outline-none
                         focus:border-[var(--forest)]"
                     />
-                    <span className="text-[10px] text-[var(--charcoal)]/40">%</span>
+                    <span className="text-[11px] text-[var(--charcoal)]/70">%</span>
                   </div>
                 )}
                 <button
                   type="button"
                   onClick={() => onDeselect(id)}
-                  className="ml-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full
-                    text-sm leading-none text-[var(--charcoal)]/35 transition-colors
+                  aria-label={t('remove_product', { name })}
+                  className="ml-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full
+                    text-sm leading-none text-[var(--charcoal)]/70 transition-colors
                     hover:bg-[var(--charcoal)]/10 hover:text-[var(--charcoal)]"
                 >
                   ×
@@ -250,7 +210,7 @@ export default function ProductSelector({
       {!showCustomForm && (
         atMax ? (
           <p className="rounded-xl border border-[var(--warm-tan)]/40 bg-[var(--warm-cream)] px-4 py-3
-            text-center text-sm text-[var(--charcoal)]/50">
+            text-center text-sm text-[var(--charcoal)]/70">
             {t('max_products')}
           </p>
         ) : (
@@ -265,6 +225,7 @@ export default function ProductSelector({
                     key={cat.key}
                     type="button"
                     onClick={() => handleCategoryClick(cat)}
+                    aria-expanded={cat.isCustom ? undefined : isActive}
                     className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5
                       text-center transition-colors
                       ${isActive
@@ -273,7 +234,7 @@ export default function ProductSelector({
                       }`}
                   >
                     <span className="text-base leading-none">{cat.icon}</span>
-                    <span className={`text-[10px] font-medium leading-tight ${isActive ? 'text-white' : 'text-[var(--charcoal)]/70'}`}>
+                    <span className={`text-[11px] font-medium leading-tight ${isActive ? 'text-white' : 'text-[var(--charcoal)]/70'}`}>
                       {t(cat.labelKey as Parameters<typeof t>[0])}
                     </span>
                   </button>
@@ -290,7 +251,7 @@ export default function ProductSelector({
                   <button
                     type="button"
                     onClick={() => setSelectedCategory(null)}
-                    className="text-[11px] font-medium text-[var(--charcoal)]/45 transition-colors hover:text-[var(--forest)]"
+                    className="text-xs font-medium text-[var(--charcoal)]/70 transition-colors hover:text-[var(--forest)]"
                   >
                     ← {t('cat_back')}
                   </button>
@@ -299,7 +260,7 @@ export default function ProductSelector({
                 {/* Product rows */}
                 <div className="max-h-52 overflow-y-auto">
                   {categoryProducts.length === 0 ? (
-                    <p className="px-4 py-3 text-sm text-[var(--charcoal)]/40">{t('cat_empty')}</p>
+                    <p className="px-4 py-3 text-sm text-[var(--charcoal)]/70">{t('cat_empty')}</p>
                   ) : (
                     categoryProducts.map(product => {
                       const isSelected = selectedIds.includes(product.id);
@@ -326,13 +287,13 @@ export default function ProductSelector({
                               {name}
                             </p>
                             {provider && (
-                              <p className="truncate text-[11px] text-[var(--charcoal)]/45">
+                              <p className="truncate text-xs text-[var(--charcoal)]/70">
                                 {provider}
                               </p>
                             )}
                           </div>
-                          <span className="flex-shrink-0 font-mono text-[11px] text-[var(--charcoal)]/45">
-                            {keyStat(product)}
+                          <span className="flex-shrink-0 font-mono text-xs text-[var(--charcoal)]/70">
+                            {keyStat(product, t('per_year_suffix'))}
                           </span>
                         </button>
                       );

@@ -227,7 +227,7 @@ export default function FaqList() {
                       {item.q}
                     </span>
                     <span
-                      className="mt-0.5 flex-shrink-0 text-xs text-[var(--charcoal)]/35 transition-transform duration-300"
+                      className="mt-0.5 flex-shrink-0 text-xs text-[var(--charcoal)]/70 transition-transform duration-300"
                       style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                       aria-hidden="true"
                     >

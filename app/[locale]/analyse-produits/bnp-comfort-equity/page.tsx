@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import { ArticleJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -12,11 +12,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations('analyseBnpComfortEquity');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits/bnp-comfort-equity',
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: buildAlternates(locale, '/analyse-produits/bnp-comfort-equity'),
-  }
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -48,7 +49,7 @@ function WarningBox({ children }: { children: React.ReactNode }) {
 function SageCallout({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-xl border border-[var(--sage-pale)]/60 bg-[var(--sage-pale)]/20 px-5 py-4">
-      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--forest)]/60">{label}</p>
+      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--forest)]">{label}</p>
       <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{children}</p>
     </div>
   );
@@ -61,7 +62,7 @@ function Divider() {
 function TldrBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-5">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-600">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-700">{label}</p>
       <p className="text-sm leading-relaxed text-amber-800">{children}</p>
     </div>
   );
@@ -92,7 +93,7 @@ function NeutralCallout({ children }: { children: React.ReactNode }) {
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--warm-tan)]/20 py-3 last:border-0">
-      <span className="text-sm font-medium text-[var(--charcoal)]/50">{label}</span>
+      <span className="text-sm font-medium text-[var(--charcoal)]/70">{label}</span>
       <span className="text-right text-sm font-bold text-[var(--charcoal)]">{value}</span>
     </div>
   );
@@ -112,7 +113,7 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -148,7 +149,7 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
             <InfoRow label={t('s1_label_cgt')} value={t('s1_val_cgt')} />
             <InfoRow label={t('s1_label_precompte')} value={t('s1_val_precompte')} />
           </div>
-          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/40">
+          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s1_source')}
           </p>
         </section>
@@ -185,20 +186,20 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-red-700">{t('s3_col_bnp')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--forest)]">{t('s3_col_etf')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s3_row_tob_buy')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s3_row_tob_buy')}</td>
                   <td className="px-4 py-3 text-[var(--charcoal)]">{t('s3_bnp_tob_buy')}</td>
                   <td className="px-4 py-3 text-[var(--charcoal)]">{t('s3_etf_tob_buy')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s3_row_tob_sell')}</td>
-                  <td className="px-4 py-3 font-semibold text-red-600">{t('s3_bnp_tob_sell')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s3_row_tob_sell')}</td>
+                  <td className="px-4 py-3 font-semibold text-red-700">{t('s3_bnp_tob_sell')}</td>
                   <td className="px-4 py-3 text-[var(--charcoal)]">{t('s3_etf_tob_sell')}</td>
                 </tr>
               </tbody>
@@ -207,7 +208,7 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
 
           {/* TOB simulation figures */}
           <div className="mt-6 rounded-xl border border-[var(--warm-tan)]/30 bg-[var(--warm-white)] px-5 py-4 space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--charcoal)]/40">{t('s3_tob_sim_title')}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--charcoal)]/70">{t('s3_tob_sim_title')}</p>
             <p className="text-sm text-[var(--charcoal)]/75">{t('s3_tob_sim_bnp')}</p>
             <p className="text-sm text-[var(--charcoal)]/75">{t('s3_tob_sim_etf')}</p>
             <p className="text-sm font-semibold text-red-700">{t('s3_tob_sim_diff')}</p>
@@ -236,46 +237,46 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-3 py-3 font-bold text-red-700">{t('s4_col_bnp')}</th>
                   <th className="px-3 py-3 font-bold text-[var(--forest)]">{t('s4_col_etf')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_entry')}</td>
-                  <td className="px-3 py-2 text-red-600">{t('s4_bnp_entry')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_entry')}</td>
+                  <td className="px-3 py-2 text-red-700">{t('s4_bnp_entry')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_entry')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_net_return')}</td>
-                  <td className="px-3 py-2 text-red-600">{t('s4_bnp_return')}</td>
-                  <td className="px-3 py-2 text-green-600">{t('s4_etf_return')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_net_return')}</td>
+                  <td className="px-3 py-2 text-red-700">{t('s4_bnp_return')}</td>
+                  <td className="px-3 py-2 text-green-800">{t('s4_etf_return')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_gross')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_gross')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_bnp_gross')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_gross')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_tob')}</td>
-                  <td className="px-3 py-2 text-red-600">{t('s4_bnp_tob')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_tob')}</td>
+                  <td className="px-3 py-2 text-red-700">{t('s4_bnp_tob')}</td>
                   <td className="px-3 py-2 text-[var(--charcoal)]">{t('s4_etf_tob')}</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2 text-[var(--charcoal)]/60">{t('s4_row_cgt')}</td>
-                  <td className="px-3 py-2 text-red-600">{t('s4_bnp_cgt')}</td>
-                  <td className="px-3 py-2 text-red-600">{t('s4_etf_cgt')}</td>
+                  <td className="px-3 py-2 text-[var(--charcoal)]/75">{t('s4_row_cgt')}</td>
+                  <td className="px-3 py-2 text-red-700">{t('s4_bnp_cgt')}</td>
+                  <td className="px-3 py-2 text-red-700">{t('s4_etf_cgt')}</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40">
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_row_net_total')}</td>
-                  <td className="px-3 py-2 font-bold text-red-600">{t('s4_bnp_net_total')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600">{t('s4_etf_net_total')}</td>
+                  <td className="px-3 py-2 font-bold text-red-700">{t('s4_bnp_net_total')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800">{t('s4_etf_net_total')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
                   <td className="px-3 py-2 font-bold text-[var(--charcoal)]">{t('s4_row_net_gain')}</td>
-                  <td className="px-3 py-2 font-bold text-red-600">{t('s4_bnp_net_gain')}</td>
-                  <td className="px-3 py-2 font-bold text-green-600">{t('s4_etf_net_gain')}</td>
+                  <td className="px-3 py-2 font-bold text-red-700">{t('s4_bnp_net_gain')}</td>
+                  <td className="px-3 py-2 font-bold text-green-800">{t('s4_etf_net_gain')}</td>
                 </tr>
               </tbody>
             </table>
@@ -285,43 +286,43 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
 
           {/* Active funds comparison */}
           <div className="mt-10">
-            <p className="mb-3 text-sm font-semibold text-[var(--charcoal)]/60">{t('s4_comparison_title')}</p>
+            <p className="mb-3 text-sm font-semibold text-[var(--charcoal)]/75">{t('s4_comparison_title')}</p>
             <div className="overflow-x-auto rounded-2xl border border-[var(--warm-tan)]/50">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="bg-[var(--warm-tan)]/10">
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_comp_col_product')}</th>
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_comp_col_ter')}</th>
-                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/40">{t('s4_comp_col_gain')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_comp_col_product')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_comp_col_ter')}</th>
+                    <th className="px-3 py-3 font-semibold text-[var(--charcoal)]/70">{t('s4_comp_col_gain')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--warm-tan)]/20">
                   <tr>
                     <td className="px-3 py-2 text-[var(--charcoal)]/80">{t('s4_comp_crelan_name')}</td>
-                    <td className="px-3 py-2 text-red-600">{t('s4_comp_crelan_ter')}</td>
-                    <td className="px-3 py-2 text-red-600">{t('s4_comp_crelan_gain')}</td>
+                    <td className="px-3 py-2 text-red-700">{t('s4_comp_crelan_ter')}</td>
+                    <td className="px-3 py-2 text-red-700">{t('s4_comp_crelan_gain')}</td>
                   </tr>
                   <tr className="bg-[var(--warm-white)]/50">
                     <td className="px-3 py-2 text-[var(--charcoal)]/80">{t('s4_comp_bnp_name')}</td>
-                    <td className="px-3 py-2 text-red-600">{t('s4_comp_bnp_ter')}</td>
-                    <td className="px-3 py-2 text-red-600">{t('s4_comp_bnp_gain')}</td>
+                    <td className="px-3 py-2 text-red-700">{t('s4_comp_bnp_ter')}</td>
+                    <td className="px-3 py-2 text-red-700">{t('s4_comp_bnp_gain')}</td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2 font-semibold text-[var(--forest)]">{t('s4_comp_etf_name')}</td>
-                    <td className="px-3 py-2 font-semibold text-green-600">{t('s4_comp_etf_ter')}</td>
-                    <td className="px-3 py-2 font-semibold text-green-600">{t('s4_comp_etf_gain')}</td>
+                    <td className="px-3 py-2 font-semibold text-green-800">{t('s4_comp_etf_ter')}</td>
+                    <td className="px-3 py-2 font-semibold text-green-800">{t('s4_comp_etf_gain')}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-[var(--charcoal)]/40">{t('s4_comp_note')}</p>
+            <p className="mt-2 text-xs text-[var(--charcoal)]/70">{t('s4_comp_note')}</p>
           </div>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_historical_note')}
           </p>
 
-          <p className="mt-4 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-4 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_methodology')}
           </p>
         </section>
@@ -359,11 +360,11 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="rounded-xl bg-white/5 p-4">
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_avoid_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_avoid_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_avoid_desc')}</p>
             </div>
             <div className="rounded-xl bg-white/5 p-4">
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s6_niche_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s6_niche_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s6_niche_desc')}</p>
             </div>
           </div>
@@ -386,7 +387,7 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
           <div className="text-center">
             <Link
               href="/analyse-produits"
-              className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+              className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
             >
               {t('cta_back')}
             </Link>
@@ -395,7 +396,7 @@ export default async function BnpComfortEquityPage({ params }: { params: Promise
 
         <LastUpdated path="/analyse-produits/bnp-comfort-equity" />
 
-        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/30">
+        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
 

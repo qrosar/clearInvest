@@ -1,71 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Tooltip from '@/components/ui/Tooltip';
 import { Link } from '@/i18n/navigation';
 import { taxLevel, type Broker, type TaxLevel } from '@/lib/brokers/brokers';
 import { asDynamic, type DynamicTranslator } from '@/lib/i18n/dynamicKeys';
-
-// ── Portal tooltip for fee notes ──────────────────────────────────────────────
-function InfoTip({ text }: { text: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-
-  function show() {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    setPos({ x: r.left + r.width / 2, y: r.top });
-  }
-  function hide() {
-    setPos(null);
-  }
-
-  return (
-    <>
-      <span
-        ref={ref}
-        onMouseEnter={show}
-        onMouseLeave={hide}
-        className="ml-1 inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-[var(--charcoal)]/25 text-[9px] text-[var(--charcoal)]/40 hover:border-[var(--charcoal)]/40 hover:text-[var(--charcoal)]/60"
-      >
-        i
-      </span>
-      {pos &&
-        createPortal(
-          <div
-            role="tooltip"
-            style={{
-              position: 'fixed',
-              left: `${pos.x}px`,
-              top: `${pos.y - 10}px`,
-              transform: 'translate(-50%, -100%)',
-              zIndex: 9999,
-              maxWidth: 'min(260px, calc(100vw - 2rem))',
-            }}
-            className="pointer-events-none rounded-lg bg-[var(--charcoal)] px-3 py-2 text-[11px] leading-relaxed text-white shadow-xl"
-          >
-            {text}
-            <span
-              aria-hidden
-              style={{
-                position: 'absolute',
-                left: '50%',
-                top: '100%',
-                transform: 'translateX(-50%)',
-                width: 0,
-                height: 0,
-                borderLeft: '5px solid transparent',
-                borderRight: '5px solid transparent',
-                borderTop: '5px solid var(--charcoal)',
-              }}
-            />
-          </div>,
-          document.body,
-        )}
-    </>
-  );
-}
 
 const TAX_BADGE: Record<TaxLevel, string> = {
   all: 'bg-[var(--forest)]/10 text-[var(--forest)]',
@@ -77,7 +17,7 @@ function TaxBadge({ level }: { level: TaxLevel }) {
   const t = useTranslations('brokers');
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${TAX_BADGE[level]}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${TAX_BADGE[level]}`}
     >
       {t('taxes_label')} {t(`tax_${level}`)}
     </span>
@@ -96,10 +36,10 @@ function resolve(t: DynamicTranslator, value: string) {
 function TraitBadge({ on, label }: { on: boolean; label: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
         on
           ? 'bg-[var(--forest)]/10 text-[var(--forest)]'
-          : 'bg-[var(--warm-tan)]/30 text-[var(--charcoal)]/45'
+          : 'bg-[var(--warm-tan)]/30 text-[var(--charcoal)]/70'
       }`}
     >
       {on ? '✓' : '✗'} {label}
@@ -151,30 +91,30 @@ export default function BrokerCard({ broker }: Props) {
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-bold text-[var(--charcoal)]">{broker.name}</h3>
             {broker.recommendedBadge === 'meilleur_cout' && (
-              <span className="rounded-full border border-[var(--sage)]/30 bg-[var(--sage)]/20 px-2.5 py-0.5 text-[11px] font-bold text-[var(--sage)]">
+              <span className="rounded-full border border-[var(--sage)]/30 bg-[var(--sage)]/20 px-2.5 py-0.5 text-xs font-bold text-[var(--forest)]">
                 🏆 {t('badge_meilleur_cout')}
               </span>
             )}
             {broker.recommendedBadge === 'meilleur_automation' && (
-              <span className="rounded-full border border-[var(--forest)]/30 bg-[var(--forest)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--forest)]">
+              <span className="rounded-full border border-[var(--forest)]/30 bg-[var(--forest)]/10 px-2.5 py-0.5 text-xs font-bold text-[var(--forest)]">
                 🤖 {t('badge_meilleur_automation')}
               </span>
             )}
             {taxRisk && (
-              <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
+              <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-700">
                 ⚠️ {t('badge_warning')}
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[var(--charcoal)]/60">{tDyn(broker.tagline)}</p>
+          <p className="mt-0.5 text-sm text-[var(--charcoal)]/75">{tDyn(broker.tagline)}</p>
         </div>
         <div className="shrink-0">
           {broker.regulatedIn === 'regulated_be' ? (
-            <span className="rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--forest)]">
+            <span className="rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--forest)]">
               🔒 {t('regulated_be')}
             </span>
           ) : (
-            <span className="rounded-full bg-[var(--warm-tan)]/40 px-2 py-0.5 text-[10px] font-semibold text-[var(--charcoal)]/50">
+            <span className="rounded-full bg-[var(--warm-tan)]/40 px-2 py-0.5 text-[11px] font-semibold text-[var(--charcoal)]/70">
               {tDyn(broker.regulatedIn)}
             </span>
           )}
@@ -183,7 +123,7 @@ export default function BrokerCard({ broker }: Props) {
 
       {/* Fee story */}
       <div>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--charcoal)]/40">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">
           {t('fee_story_label')}
         </p>
         <div className="space-y-1.5">
@@ -191,23 +131,23 @@ export default function BrokerCard({ broker }: Props) {
             <div key={i} className="flex items-center justify-between gap-2">
               <span className={`text-sm ${
                 item.highlight === 'good' ? 'text-[var(--forest)] font-medium' : 
-                item.highlight === 'bad' ? 'text-red-600 font-medium' : 
-                'text-[var(--charcoal)]/60'
+                item.highlight === 'bad' ? 'text-red-700 font-medium' : 
+                'text-[var(--charcoal)]/75'
               }`}>{tDyn(item.label)}</span>
               <span className="flex items-center text-sm text-[var(--charcoal)]">
                 <span className={`font-mono ${
                   item.highlight === 'good' ? 'text-[var(--forest)] font-bold' : 
-                  item.highlight === 'bad' ? 'text-red-600 font-bold' : 
+                  item.highlight === 'bad' ? 'text-red-700 font-bold' : 
                   ''
                 }`}>{resolve(tDyn, item.value)}</span>
-                {item.note && <InfoTip text={tDyn(item.note)} />}
+                {item.note && <Tooltip text={tDyn(item.note)} className="ml-1 align-middle" />}
               </span>
             </div>
           ))}
         </div>
 
         {/* Recurring costs — invisible on a per-order comparison, decisive over a decade */}
-        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--warm-tan)]/40 pt-2 text-[11px] text-[var(--charcoal)]/50">
+        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--warm-tan)]/40 pt-2 text-xs text-[var(--charcoal)]/70">
           <span>
             {t('fee_fx_label')}{' '}
             <span className="font-mono text-[var(--charcoal)]/75">
@@ -231,7 +171,7 @@ export default function BrokerCard({ broker }: Props) {
 
       {/* Automation at a glance — CGT withholding, plan, fractional shares */}
       <div className="rounded-xl border border-[var(--warm-tan)]/40 bg-[var(--warm-cream)] px-3 py-2">
-        <span className="block text-[10px] uppercase tracking-wide text-[var(--charcoal)]/40">
+        <span className="block text-[11px] uppercase tracking-wide text-[var(--charcoal)]/70">
           {t('automation_label')}
         </span>
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -244,7 +184,7 @@ export default function BrokerCard({ broker }: Props) {
       {/* Pros & cons */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--forest)]">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--forest)]">
             {t('pros')}
           </p>
           <ul className="space-y-1">
@@ -257,13 +197,13 @@ export default function BrokerCard({ broker }: Props) {
           </ul>
         </div>
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-red-500">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-red-700">
             {t('cons')}
           </p>
           <ul className="space-y-1">
             {consToShow.map((con, i) => (
               <li key={i} className="flex gap-2 text-sm text-[var(--charcoal)]">
-                <span className="mt-0.5 shrink-0 text-red-400">●</span>
+                <span className="mt-0.5 shrink-0 text-red-700">●</span>
                 {tDyn(con)}
               </li>
             ))}
@@ -283,7 +223,7 @@ export default function BrokerCard({ broker }: Props) {
       {/* Ideal for */}
       {broker.idealFor && (
         <p className="border-t border-[var(--warm-tan)]/40 pt-3 text-sm text-[var(--charcoal)]/70">
-          <span className="mr-1 text-[11px] font-semibold uppercase not-italic tracking-wide text-[var(--charcoal)]/40">
+          <span className="mr-1 text-xs font-semibold uppercase not-italic tracking-wide text-[var(--charcoal)]/70">
             {t('ideal_for')}
           </span>
           <span className="italic">{tDyn(broker.idealFor)}</span>

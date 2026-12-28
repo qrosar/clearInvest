@@ -1,7 +1,7 @@
 import BrokersPage from '@/components/brokers/BrokersPage';
 import LastUpdated from '@/components/ui/LastUpdated';
 import { setRequestLocale } from 'next-intl/server';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -10,9 +10,9 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const titles = {
-    fr: 'Meilleur Broker ETF Belgique 2026 — MeDirect, Saxo, Bolero, DEGIRO comparés',
-    nl: 'Beste ETF Broker België 2026 — MeDirect, Saxo, Bolero, DEGIRO vergeleken',
-    en: 'Best ETF Broker Belgium 2026 — MeDirect, Saxo, Bolero, DEGIRO Compared',
+    fr: 'Meilleur Broker ETF Belgique 2026 — MeDirect, Trade Republic, Saxo',
+    nl: 'Beste ETF Broker België 2026 — MeDirect, Trade Republic, Saxo',
+    en: 'Best ETF Broker Belgium 2026 — MeDirect, Trade Republic, Saxo',
   }
   const descriptions = {
     fr: "Frais, fiscalité belge (TOB, CGT 2026), plan d'épargne automatique et parts fractionnées : comparatif indépendant de 13 brokers — MeDirect, Saxo, ING, Bolero, Re=Bel, DEGIRO, MEXEM, Keytrade, BUX, Trade Republic, Interactive Brokers, Revolut et Robinhood. Tarifs vérifiés en octobre 2026.",
@@ -21,20 +21,12 @@ export async function generateMetadata({
   }
   const title = titles[locale as keyof typeof titles] ?? titles.fr;
   const description = descriptions[locale as keyof typeof descriptions] ?? descriptions.fr;
-  return {
+  return pageMetadata({
+    locale,
+    path: '/brokers',
     title,
     description,
-    alternates: buildAlternates(locale, '/brokers'),
-    openGraph: {
-      title,
-      description,
-    },
-    twitter: {
-      card: 'summary_large_image' as const,
-      title,
-      description,
-    },
-  }
+  });
 }
 
 export default async function BrokersRoute({ params }: { params: Promise<{ locale: string }> }) {

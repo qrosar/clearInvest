@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -19,11 +20,12 @@ export async function generateMetadata({
     nl: 'Hoe geeft u uw DEGIRO-, Trade Republic- of IBKR-rekening aan bij de NBB en op uw belastingaangifte.', 
     en: 'How to declare your DEGIRO, Trade Republic or IBKR account to the NBB and on your tax return.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/ressources/declarer-compte-etranger',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/ressources/declarer-compte-etranger'),
-  }
+  });
 }
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
@@ -92,7 +94,7 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -117,7 +119,7 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
           <section className="mb-12">
             <h2 className="mb-4 font-heading text-xl font-bold text-[var(--charcoal)]">
               {t('s1_title')}{' '}
-              <span className="text-base font-normal text-[var(--charcoal)]/50">{t('s1_title_badge')}</span>
+              <span className="text-base font-normal text-[var(--charcoal)]/70">{t('s1_title_badge')}</span>
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s1_p1')}</p>
             <p className="mb-6 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s1_p2')}</p>
@@ -134,7 +136,7 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
                   {formFields.map(({ field, desc }) => (
                     <div key={field} className="flex gap-3 px-4 py-2.5">
                       <span className="w-44 flex-shrink-0 text-xs font-semibold text-[var(--charcoal)]/70">{field}</span>
-                      <span className="text-xs text-[var(--charcoal)]/55">{desc}</span>
+                      <span className="text-xs text-[var(--charcoal)]/70">{desc}</span>
                     </div>
                   ))}
                 </div>
@@ -162,7 +164,7 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
               ].map(({ label, desc }) => (
                 <div key={label} className="flex gap-3 rounded-lg border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] px-4 py-3">
                   <span className="mt-0.5 flex-shrink-0 font-mono text-xs font-bold text-[var(--forest)]">{label}</span>
-                  <p className="text-sm text-[var(--charcoal)]/65">{desc}</p>
+                  <p className="text-sm text-[var(--charcoal)]/75">{desc}</p>
                 </div>
               ))}
             </div>
@@ -181,12 +183,12 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
               <table className="w-full min-w-[400px] bg-[var(--warm-white)] text-sm">
                 <thead>
                   <tr className="border-b border-[var(--warm-tan)]/40 bg-[var(--warm-cream)]">
-                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">{t('s3_col_tax')}</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">DEGIRO</th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">
+                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">{t('s3_col_tax')}</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">DEGIRO</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">
                       Trade Republic <span className="whitespace-nowrap font-normal normal-case">(IBAN DE)</span>
                     </th>
-                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">IBKR</th>
+                    <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/70">IBKR</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--warm-tan)]/30">
@@ -196,11 +198,11 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
                       {[degiro, tr, ibkr].map((auto, i) => (
                         <td key={i} className="px-4 py-3 text-center">
                           {auto ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--forest)]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--forest)]">
                               {t('s3_auto')}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-600">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">
                               {t('s3_manual')}
                             </span>
                           )}
@@ -218,20 +220,20 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
               <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] p-5">
                 <p className="mb-2 font-semibold text-[var(--charcoal)]">
                   {t('s3_tob_title')}{' '}
-                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/50">{t('s3_tob_subtitle')}</span>
+                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/70">{t('s3_tob_subtitle')}</span>
                 </p>
-                <p className="text-sm leading-relaxed text-[var(--charcoal)]/65">{t('s3_tob_desc')}</p>
+                <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s3_tob_desc')}</p>
               </div>
               <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] p-5">
                 <p className="mb-2 font-semibold text-[var(--charcoal)]">{t('s3_precompte_title')}</p>
-                <p className="text-sm leading-relaxed text-[var(--charcoal)]/65">{t('s3_precompte_desc')}</p>
+                <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s3_precompte_desc')}</p>
               </div>
               <div className="rounded-xl border border-[var(--warm-tan)]/50 bg-[var(--warm-white)] p-5">
                 <p className="mb-2 font-semibold text-[var(--charcoal)]">
                   {t('s3_cgt_title')}{' '}
-                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/50">{t('s3_cgt_subtitle')}</span>
+                  <span className="ml-1 text-xs font-normal text-[var(--charcoal)]/70">{t('s3_cgt_subtitle')}</span>
                 </p>
-                <p className="text-sm leading-relaxed text-[var(--charcoal)]/65">{t('s3_cgt_desc')}</p>
+                <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{t('s3_cgt_desc')}</p>
               </div>
             </div>
 
@@ -260,7 +262,7 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
           </section>
 
           {/* Disclaimer */}
-          <p className="mb-10 rounded-xl bg-[var(--warm-tan)]/20 px-4 py-3 text-xs leading-relaxed text-[var(--charcoal)]/50">
+          <p className="mb-10 rounded-xl bg-[var(--warm-tan)]/20 px-4 py-3 text-xs leading-relaxed text-[var(--charcoal)]/70">
             {t('disclaimer')}
           </p>
 
@@ -274,12 +276,13 @@ export default async function DeclarerCompteEtrangerPage({ params }: { params: P
             </Link>
             <Link
               href="/ressources"
-              className="text-sm text-[var(--charcoal)]/50 transition-colors hover:text-[var(--charcoal)]"
+              className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
             >
               {t('cta_back')}
             </Link>
           </div>
 
+          <Sources path="/ressources/declarer-compte-etranger" />
           <LastUpdated path="/ressources/declarer-compte-etranger" />
 
         </div>

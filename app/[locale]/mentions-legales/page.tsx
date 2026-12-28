@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -9,15 +9,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string }> 
 }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'mentionsLegales' });
   const titles = { 
     fr: 'Mentions Légales — ClearInvest', 
     nl: 'Juridische informatie — ClearInvest', 
     en: 'Legal Mentions — ClearInvest' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/mentions-legales',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
-    alternates: buildAlternates(locale, '/mentions-legales'),
-  }
+    description: t('meta_description'),
+  });
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -41,7 +44,7 @@ export default async function MentionsLegalesPage({ params }: { params: Promise<
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -118,7 +121,7 @@ export default async function MentionsLegalesPage({ params }: { params: Promise<
         <div className="mt-8 border-t border-[var(--warm-tan)]/40 pt-6">
           <Link
             href="/"
-            className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+            className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
           >
             {t('back')}
           </Link>

@@ -21,7 +21,7 @@ function ReturnsDisclosure() {
           {t('returns_disclosure_title')}
         </span>
         <span
-          className="text-[var(--charcoal)]/40 transition-transform duration-200"
+          className="text-[var(--charcoal)]/70 transition-transform duration-200"
           style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}
           aria-hidden
         >
@@ -33,7 +33,7 @@ function ReturnsDisclosure() {
         className="transition-all duration-300 ease-in-out"
         style={{ maxHeight: open ? '600px' : '0px', overflow: 'hidden' }}
       >
-        <div className="space-y-3 px-4 pb-4 text-xs leading-relaxed text-[var(--charcoal)]/60">
+        <div className="space-y-3 px-4 pb-4 text-xs leading-relaxed text-[var(--charcoal)]/75">
           <p>{t('returns_disclosure_intro')}</p>
           <p>{t('returns_disclosure_high')}</p>
           <p>{t('returns_disclosure_low')}</p>
@@ -75,13 +75,13 @@ export default function StrategiesPage() {
       {/* ── Simple recommendation callout ─────────────────── */}
       <div className="rounded-xl border border-[var(--forest)]/15 bg-[#f0f5f0] py-4 pl-5 pr-5"
         style={{ borderLeftWidth: '3px', borderLeftColor: 'var(--forest)' }}>
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--forest)]/60">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--forest)]">
           {t('recommendation_label')}
         </p>
         <p className="mb-2 font-heading text-sm font-bold text-[var(--charcoal)]">
           {t('recommendation_heading')}
         </p>
-        <p className="mb-3 text-xs leading-relaxed text-[var(--charcoal)]/65">
+        <p className="mb-3 text-xs leading-relaxed text-[var(--charcoal)]/75">
           {t('recommendation_body')}
         </p>
         <button
@@ -107,7 +107,7 @@ export default function StrategiesPage() {
       {/* ── Cards grid ────────────────────────────────────── */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <p className="text-sm text-[var(--charcoal)]/50">{t('no_results')}</p>
+          <p className="text-sm text-[var(--charcoal)]/70">{t('no_results')}</p>
           {hasActiveFilter && (
             <button
               type="button"

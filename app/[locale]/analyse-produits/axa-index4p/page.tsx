@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import Sources from '@/components/ui/Sources';
+import { pageMetadata } from '@/lib/site';
 import { ArticleJsonLd } from '@/components/StructuredData';
 
 export async function generateMetadata({
@@ -12,11 +13,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations('analyseAxaIndex4p');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/analyse-produits/axa-index4p',
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: buildAlternates(locale, '/analyse-produits/axa-index4p'),
-  }
+  });
 }
 
 // ── Editorial primitives ───────────────────────────────────────────────────────
@@ -52,7 +54,7 @@ function Divider() {
 function TldrBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-5">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-600">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-700">{label}</p>
       <p className="text-sm leading-relaxed text-amber-800">{children}</p>
     </div>
   );
@@ -61,7 +63,7 @@ function TldrBox({ label, children }: { label: string; children: React.ReactNode
 function AdvantageBox({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-6 rounded-xl border border-[var(--forest)]/20 bg-[var(--sage-pale)]/40 px-5 py-4">
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--forest)]/70">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--forest)]">{label}</p>
       <p className="text-sm leading-relaxed text-[var(--charcoal)]/75">{children}</p>
     </div>
   );
@@ -92,7 +94,7 @@ function NeutralCallout({ children }: { children: React.ReactNode }) {
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--warm-tan)]/20 py-3 last:border-0">
-      <span className="text-sm font-medium text-[var(--charcoal)]/50">{label}</span>
+      <span className="text-sm font-medium text-[var(--charcoal)]/70">{label}</span>
       <span className="text-right text-sm font-bold text-[var(--charcoal)]">{value}</span>
     </div>
   );
@@ -112,7 +114,7 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
 
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -149,7 +151,7 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
             <InfoRow label={t('s1_label_perf_3y')} value={t('s1_val_perf_3y')} />
             <InfoRow label={t('s1_label_perf_5y')} value={t('s1_val_perf_5y')} />
           </div>
-          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/40">
+          <p className="mt-3 text-xs italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s1_source')}
           </p>
         </section>
@@ -187,7 +189,7 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40">{t('s3_table_header_product')}</th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70">{t('s3_table_header_product')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s3_table_header_fees')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s3_table_header_mgmt')}</th>
                 </tr>
@@ -215,7 +217,7 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
                 </tr>
                 <tr className="bg-[var(--sage-pale)]/10">
                   <td className="px-4 py-3 font-semibold text-[var(--charcoal)]">ETF IMIE</td>
-                  <td className="px-4 py-3 font-semibold text-green-600">0,17 %</td>
+                  <td className="px-4 py-3 font-semibold text-green-800">0,17 %</td>
                   <td className="px-4 py-3 font-semibold text-[var(--charcoal)]">{t('s3_table_passive')}</td>
                 </tr>
               </tbody>
@@ -252,61 +254,61 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-[var(--warm-tan)]/10">
-                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/40"></th>
+                  <th className="px-4 py-3 font-semibold text-[var(--charcoal)]/70"></th>
                   <th className="px-4 py-3 font-bold text-[var(--charcoal)]">{t('s4_table_col1')}</th>
                   <th className="px-4 py-3 font-bold text-[var(--forest)]">{t('s4_table_col2')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--warm-tan)]/20">
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row1')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row1_val1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row1_val2')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row2')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s4_table_row2_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row2_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row2')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s4_table_row2_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row2_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row3')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s4_table_row3_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row3_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row3')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s4_table_row3_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row3_val2')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row4')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row4')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row4_val1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row4_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row5')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row5_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s4_table_row5_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row5')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row5_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s4_table_row5_val2')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row6')}</td>
-                  <td className="px-4 py-3 font-medium text-green-600">{t('s4_table_row6_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row6_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row6')}</td>
+                  <td className="px-4 py-3 font-medium text-green-800">{t('s4_table_row6_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row6_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row7')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row7')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row7_val1')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row7_val2')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row8')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row8')}</td>
                   <td className="px-4 py-3 font-medium text-[var(--charcoal)]">{t('s4_table_row8_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row8_val2')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row8_val2')}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row9')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row9_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-[var(--charcoal)]/40">{t('s4_table_row9_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row9')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row9_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-[var(--charcoal)]/70">{t('s4_table_row9_val2')}</td>
                 </tr>
                 <tr className="bg-[var(--warm-white)]/50">
-                  <td className="px-4 py-3 text-[var(--charcoal)]/60">{t('s4_table_row10')}</td>
-                  <td className="px-4 py-3 font-medium text-red-600">{t('s4_table_row10_val1')}</td>
-                  <td className="px-4 py-3 font-medium text-[var(--charcoal)]/40">{t('s4_table_row10_val2')}</td>
+                  <td className="px-4 py-3 text-[var(--charcoal)]/75">{t('s4_table_row10')}</td>
+                  <td className="px-4 py-3 font-medium text-red-700">{t('s4_table_row10_val1')}</td>
+                  <td className="px-4 py-3 font-medium text-[var(--charcoal)]/70">{t('s4_table_row10_val2')}</td>
                 </tr>
                 <tr className="border-t-2 border-[var(--warm-tan)]/40 bg-[var(--sage-pale)]/30">
                   <td className="px-4 py-4 font-bold text-[var(--charcoal)]">{t('s4_table_row11')}</td>
@@ -324,7 +326,7 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
 
           <NeutralCallout>{t('s4_conditions_note')}</NeutralCallout>
 
-          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/45">
+          <p className="mt-6 text-sm italic leading-relaxed text-[var(--charcoal)]/70">
             {t('s4_methodology_note')}
           </p>
 
@@ -376,11 +378,11 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s7_ideal_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s7_ideal_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s7_ideal_desc')}</p>
             </div>
             <div>
-              <p className="font-bold text-sm uppercase tracking-wide text-white/50">{t('s7_avoid_title')}</p>
+              <p className="font-bold text-sm uppercase tracking-wide text-white/70">{t('s7_avoid_title')}</p>
               <p className="mt-2 text-sm leading-relaxed">{t('s7_avoid_desc')}</p>
             </div>
           </div>
@@ -403,16 +405,17 @@ export default async function AxaIndex4pAnalysisPage({ params }: { params: Promi
           <div className="text-center">
             <Link
               href="/analyse-produits"
-              className="text-sm text-[var(--charcoal)]/40 transition-colors hover:text-[var(--charcoal)]"
+              className="text-sm text-[var(--charcoal)]/70 transition-colors hover:text-[var(--charcoal)]"
             >
               {t('cta_tertiary')}
             </Link>
           </div>
         </div>
 
+        <Sources path="/analyse-produits/axa-index4p" />
         <LastUpdated path="/analyse-produits/axa-index4p" />
 
-        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/30">
+        <p className="mt-8 text-center text-xs italic leading-relaxed text-[var(--charcoal)]/70">
           {t('disclaimer')}
         </p>
 

@@ -14,7 +14,7 @@ interface Props {
 
 function Badge({ children, className }: { children: React.ReactNode; className: string }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${className}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${className}`}>
       {children}
     </span>
   );
@@ -24,9 +24,9 @@ function Badge({ children, className }: { children: React.ReactNode; className: 
 function FactBox({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="flex flex-col rounded-xl border border-[var(--warm-tan)]/40 bg-[var(--warm-white)] px-4 py-3">
-      <span className="text-[10px] uppercase tracking-wide text-[var(--charcoal)]/40">{label}</span>
+      <span className="text-[11px] uppercase tracking-wide text-[var(--charcoal)]/70">{label}</span>
       <span className="mt-1 text-lg font-bold leading-tight text-[var(--charcoal)]">{value}</span>
-      {sub && <span className="mt-0.5 text-[10px] text-[var(--charcoal)]/40">{sub}</span>}
+      {sub && <span className="mt-0.5 text-[11px] text-[var(--charcoal)]/70">{sub}</span>}
     </div>
   );
 }
@@ -50,25 +50,25 @@ function AlternativeCard({ alt, t, tsDyn, tdDyn }: {
           <div className="flex flex-wrap items-center gap-1.5">
             {tickers.map((tk, i) => (
               <span key={tk} className="font-mono text-base font-bold text-[var(--charcoal)]">
-                {tk}{i < tickers.length - 1 && <span className="font-sans font-normal text-[var(--charcoal)]/40"> + </span>}
+                {tk}{i < tickers.length - 1 && <span className="font-sans font-normal text-[var(--charcoal)]/70"> + </span>}
               </span>
             ))}
           </div>
-          <p className="mt-0.5 text-xs text-[var(--charcoal)]/55">{alt.name}</p>
+          <p className="mt-0.5 text-xs text-[var(--charcoal)]/70">{alt.name}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-1.5">
-          <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[10px] font-semibold text-[var(--charcoal)]/60">
+          <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[11px] font-semibold text-[var(--charcoal)]/75">
             TER {alt.ter.toFixed(2)}%
           </span>
-          <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[10px] font-semibold text-[var(--charcoal)]/60">
+          <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[11px] font-semibold text-[var(--charcoal)]/75">
             TOB {(alt.tob * 100).toFixed(2)}%
           </span>
           {alt.accumulating ? (
-            <span className="rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--forest)]">
+            <span className="rounded-full bg-[var(--forest)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--forest)]">
               {t('acc_label')}
             </span>
           ) : (
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
               {t('dist_label')}
             </span>
           )}
@@ -83,7 +83,7 @@ function AlternativeCard({ alt, t, tsDyn, tdDyn }: {
             href={`https://www.justetf.com/en/etf-profile.html?isin=${isin.trim()}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded border border-[var(--warm-tan)]/60 px-2 py-0.5 text-[10px] text-[var(--charcoal)]/50 hover:border-[var(--forest)]/40 hover:text-[var(--forest)] transition-colors"
+            className="inline-flex items-center gap-1 rounded border border-[var(--warm-tan)]/60 px-2 py-0.5 text-[11px] text-[var(--charcoal)]/70 hover:border-[var(--forest)]/40 hover:text-[var(--forest)] transition-colors"
           >
             <span className="font-mono">{isin.trim()}</span>
             <span>↗</span>
@@ -94,22 +94,22 @@ function AlternativeCard({ alt, t, tsDyn, tdDyn }: {
       {/* Pros / Cons */}
       <div className="mb-3 grid gap-3 sm:grid-cols-2">
         <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--forest)]/60">{t('alt_pros')}</p>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--forest)]">{t('alt_pros')}</p>
           <ul className="space-y-0.5">
             {alt.pros.map((p, i) => (
-              <li key={i} className="flex gap-1.5 text-[11px] leading-snug text-[var(--charcoal)]/65">
-                <span className="mt-0.5 shrink-0 text-[var(--forest)]/60">+</span>
+              <li key={i} className="flex gap-1.5 text-xs leading-snug text-[var(--charcoal)]/75">
+                <span className="mt-0.5 shrink-0 text-[var(--forest)]">+</span>
                 {p.startsWith('data.') ? tdDyn(p) : tsDyn(p)}
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-red-400/70">{t('alt_cons')}</p>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-red-700">{t('alt_cons')}</p>
           <ul className="space-y-0.5">
             {alt.cons.map((c, i) => (
-              <li key={i} className="flex gap-1.5 text-[11px] leading-snug text-[var(--charcoal)]/65">
-                <span className="mt-0.5 shrink-0 text-red-400/60">−</span>
+              <li key={i} className="flex gap-1.5 text-xs leading-snug text-[var(--charcoal)]/75">
+                <span className="mt-0.5 shrink-0 text-red-700/60">−</span>
                 {c.startsWith('data.') ? tdDyn(c) : tsDyn(c)}
               </li>
             ))}
@@ -118,8 +118,8 @@ function AlternativeCard({ alt, t, tsDyn, tdDyn }: {
       </div>
 
       {/* Verdict */}
-      <div className="rounded-lg bg-[var(--warm-tan)]/15 px-3 py-2 text-[11px] leading-relaxed text-[var(--charcoal)]/70">
-        <span className="font-semibold text-[var(--charcoal)]/50">{t('alt_verdict')} : </span>
+      <div className="rounded-lg bg-[var(--warm-tan)]/15 px-3 py-2 text-xs leading-relaxed text-[var(--charcoal)]/70">
+        <span className="font-semibold text-[var(--charcoal)]/70">{t('alt_verdict')} : </span>
         {alt.verdict.startsWith('data.') ? tdDyn(alt.verdict) : tsDyn(alt.verdict)}
       </div>
     </div>
@@ -155,7 +155,7 @@ export default function StrategyDetail({ strategy, content }: Props) {
       <div className="py-6">
         <Link
           href="/strategies"
-          className="inline-flex items-center gap-1.5 text-sm text-[var(--charcoal)]/50 hover:text-[var(--charcoal)] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-[var(--charcoal)]/70 hover:text-[var(--charcoal)] transition-colors"
         >
           <span>←</span>
           {t('back')}
@@ -173,29 +173,29 @@ export default function StrategyDetail({ strategy, content }: Props) {
               <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--charcoal)]">
                 {name}
               </h1>
-              <p className="mt-1 text-base text-[var(--charcoal)]/55">{tagline}</p>
+              <p className="mt-1 text-base text-[var(--charcoal)]/70">{tagline}</p>
             </div>
           </div>
 
           {/* Badges */}
           <div className="mt-4 flex flex-wrap gap-2">
-            <Badge className="bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/60">
+            <Badge className="bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/75">
               {tDyn(`complexity_${strategy.complexity}`)}
             </Badge>
             {strategy.horizon.map(h => (
-              <Badge key={h} className="bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/60">
+              <Badge key={h} className="bg-[var(--warm-tan)]/40 text-[var(--charcoal)]/75">
                 {tDyn(`horizon_${h}`)}
               </Badge>
             ))}
             {strategy.esg && (
               <Badge className="bg-[var(--forest)]/10 text-[var(--forest)]">ESG</Badge>
             )}
-            <Badge className="bg-[var(--warm-tan)]/20 text-[var(--forest)]/70">
+            <Badge className="bg-[var(--warm-tan)]/20 text-[var(--forest)]">
               TOB {(strategy.tob * 100).toFixed(2)}%
             </Badge>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[var(--charcoal)]/65">
+          <p className="mt-5 text-sm leading-relaxed text-[var(--charcoal)]/75">
             {description}
           </p>
 
@@ -247,7 +247,7 @@ export default function StrategyDetail({ strategy, content }: Props) {
           />
         </div>
         {strategy.historicalReturnNote && (
-          <p className="mt-2 text-[11px] italic leading-relaxed text-[var(--charcoal)]/40">
+          <p className="mt-2 text-xs italic leading-relaxed text-[var(--charcoal)]/70">
             {strategy.historicalReturnNote.startsWith('data.') ? tdDyn(strategy.historicalReturnNote) : tsDyn(strategy.historicalReturnNote)}
           </p>
         )}
@@ -265,17 +265,17 @@ export default function StrategyDetail({ strategy, content }: Props) {
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-base font-bold text-[var(--charcoal)]">{etf.ticker}</span>
-                  <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[10px] font-semibold text-[var(--charcoal)]/55">
+                  <span className="rounded-full bg-[var(--warm-tan)]/30 px-2 py-0.5 text-[11px] font-semibold text-[var(--charcoal)]/70">
                     {etf.allocation}%
                   </span>
                   {etf.accumulating ? (
-                    <span className="rounded bg-[var(--forest)]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--forest)]">{t('acc_label')}</span>
+                    <span className="rounded bg-[var(--forest)]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--forest)]">{t('acc_label')}</span>
                   ) : (
-                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">{t('dist_label')}</span>
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">{t('dist_label')}</span>
                   )}
                 </div>
-                <p className="text-xs text-[var(--charcoal)]/60">{etf.name}</p>
-                <p className="text-[10px] text-[var(--charcoal)]/35">{t('isin_label')} {etf.isin}</p>
+                <p className="text-xs text-[var(--charcoal)]/75">{etf.name}</p>
+                <p className="text-[11px] text-[var(--charcoal)]/70">{t('isin_label')} {etf.isin}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-2">
                 <span className="text-sm font-semibold text-[var(--charcoal)]/70">TER {etf.ter.toFixed(2)}%</span>
@@ -283,7 +283,7 @@ export default function StrategyDetail({ strategy, content }: Props) {
                   href={`https://www.justetf.com/en/etf-profile.html?isin=${etf.isin}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--forest)]/70 hover:text-[var(--forest)] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--forest)] hover:text-[var(--forest)] transition-colors"
                 >
                   {t('justetf_link')}
                   <span>↗</span>
@@ -308,7 +308,7 @@ export default function StrategyDetail({ strategy, content }: Props) {
               {content.whyPoints.map((point, i) => (
                 <li key={i} className="flex gap-3 text-sm leading-relaxed text-[var(--charcoal)]/70">
                   <span
-                    className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                    className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
                     style={{ backgroundColor: strategy.color }}
                   >
                     {i + 1}
@@ -360,7 +360,7 @@ export default function StrategyDetail({ strategy, content }: Props) {
         </Link>
         <Link
           href="/strategies"
-          className="text-sm text-[var(--charcoal)]/50 hover:text-[var(--charcoal)] transition-colors"
+          className="text-sm text-[var(--charcoal)]/70 hover:text-[var(--charcoal)] transition-colors"
         >
           {t('back')}
         </Link>

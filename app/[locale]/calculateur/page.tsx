@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Calculator from '@/components/calculator/Calculator';
 import LastUpdated from '@/components/ui/LastUpdated';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata({
   params
@@ -20,11 +20,12 @@ export async function generateMetadata({
     nl: 'Simuleer de impact van kosten op uw kapitaal op lange termijn en vergelijk ETF\'s met bankproducten.', 
     en: 'Simulate the impact of fees on your long-term capital and compare ETFs with banking products.' 
   }
-  return {
+  return pageMetadata({
+    locale,
+    path: '/calculateur',
     title: titles[locale as keyof typeof titles] ?? titles.fr,
     description: descriptions[locale as keyof typeof descriptions] ?? descriptions.fr,
-    alternates: buildAlternates(locale, '/calculateur'),
-  }
+  });
 }
 
 export default async function CalculateurPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -41,7 +42,7 @@ export default async function CalculateurPage({ params }: { params: Promise<{ lo
           <h1 className="font-heading text-3xl font-semibold text-[var(--warm-white)] md:text-4xl">
             {t('heading')}
           </h1>
-          <p className="mt-3 max-w-xl text-[var(--warm-white)]/55">
+          <p className="mt-3 max-w-xl text-[var(--warm-white)]/70">
             {t('subtitle')}
           </p>
         </div>

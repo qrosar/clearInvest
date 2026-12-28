@@ -23,7 +23,7 @@ function SavingsPlanSection() {
   return (
     <section className="mb-8 rounded-2xl border border-[var(--warm-tan)]/40 bg-[var(--warm-white)] px-5 py-5">
       <h2 className="text-base font-bold text-[var(--charcoal)]">{t('plans_title')}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-[var(--charcoal)]/65">{t('plans_intro')}</p>
+      <p className="mt-1 text-sm leading-relaxed text-[var(--charcoal)]/75">{t('plans_intro')}</p>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {[
@@ -32,7 +32,7 @@ function SavingsPlanSection() {
         ].map(({ key, rows, label }) => (
           <div key={key}>
             <p
-              className={`mb-2 text-[11px] font-semibold uppercase tracking-wide ${
+              className={`mb-2 text-xs font-semibold uppercase tracking-wide ${
                 key === 'auto' ? 'text-[var(--forest)]' : 'text-amber-700'
               }`}
             >
@@ -47,9 +47,9 @@ function SavingsPlanSection() {
                   >
                     {b.name}
                   </a>
-                  <span className="text-[var(--charcoal)]/55">{tDyn(b.fees.savingsPlanFee)}</span>
+                  <span className="text-[var(--charcoal)]/70">{tDyn(b.fees.savingsPlanFee)}</span>
                   {b.automation.fractionalShares && (
-                    <span className="rounded-full bg-[var(--forest)]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--forest)]">
+                    <span className="rounded-full bg-[var(--forest)]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--forest)]">
                       {t('col_fractional')}
                     </span>
                   )}
@@ -60,7 +60,7 @@ function SavingsPlanSection() {
         ))}
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-[var(--charcoal)]/45">
+      <p className="mt-4 text-xs leading-relaxed text-[var(--charcoal)]/70">
         {t('plans_note', { brokers: withoutPlan.map((b) => b.name).join(', ') })}
       </p>
     </section>
@@ -100,7 +100,7 @@ function TierSection({
     <section className="mb-12">
       <div className="mb-5">
         <h2 className={`text-xl font-bold ${titleClass}`}>{title}</h2>
-        <p className="mt-1 text-sm text-[var(--charcoal)]/60">{subtitle}</p>
+        <p className="mt-1 text-sm text-[var(--charcoal)]/75">{subtitle}</p>
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {brokers.map((broker) => (
@@ -123,7 +123,7 @@ export default function BrokersPage() {
     <>
       {/* Hero */}
       <div className="bg-[var(--forest-deep)] px-6 py-14 text-center text-white md:py-20">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/70">
           {t('hero_tag')}
         </p>
         <h1 className="font-heading text-3xl font-bold md:text-4xl">
@@ -138,7 +138,7 @@ export default function BrokersPage() {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
 
         {/* Independence note */}
-        <p className="mb-8 text-xs italic text-[var(--charcoal)]/50">
+        <p className="mb-8 text-xs italic text-[var(--charcoal)]/70">
           {t('independence_note')}
         </p>
 
@@ -147,7 +147,7 @@ export default function BrokersPage() {
           <p className="text-base leading-relaxed text-[var(--charcoal)]/80">
             {t('intro')}
           </p>
-          <p className="text-sm leading-relaxed text-[var(--charcoal)]/55">
+          <p className="text-sm leading-relaxed text-[var(--charcoal)]/70">
             {t('intro_scope')}
           </p>
 
@@ -203,17 +203,17 @@ export default function BrokersPage() {
             title={t('tier_avoid_title')}
             subtitle={t('tier_avoid_subtitle')}
             brokers={avoid}
-            titleClass="text-red-600"
+            titleClass="text-red-700"
           />
         )}
 
         {/* 6 — FX note */}
-        <p className="mt-8 text-xs text-[var(--charcoal)]/45">
+        <p className="mt-8 text-xs text-[var(--charcoal)]/70">
           {t('fx_note')}
         </p>
 
         {/* 7 — Data disclaimer */}
-        <p className="mt-3 text-xs text-[var(--charcoal)]/40">{t('page_disclaimer')}</p>
+        <p className="mt-3 text-xs text-[var(--charcoal)]/70">{t('page_disclaimer')}</p>
       </div>
     </div>
     </>

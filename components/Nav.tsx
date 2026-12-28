@@ -62,7 +62,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-7">
           {navLinks.map(({ href, key }) => {
             const isActive = pathname === href || pathname.startsWith(href + '/');
             return (
@@ -86,7 +86,7 @@ export default function Nav() {
         </div>
 
         {/* Desktop right: locale switcher */}
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center lg:flex">
           <div className="flex items-center gap-0.5 text-xs font-medium">
             {routing.locales.map((loc, i) => (
               <span key={loc} className="flex items-center">
@@ -119,9 +119,10 @@ export default function Nav() {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex flex-col justify-center gap-1.5 p-2 md:hidden"
+          className="flex flex-col justify-center gap-1.5 p-2 lg:hidden"
           aria-label={menuOpen ? t('menu_close') : t('menu_open')}
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <span
             className={`block h-0.5 w-5 transition-all duration-200 ${isDark ? 'bg-white' : 'bg-[var(--charcoal)]'} ${menuOpen ? 'translate-y-2 rotate-45' : ''}`}
@@ -135,14 +136,17 @@ export default function Nav() {
         </button>
       </div>
 
-      {/* Mobile dropdown */}
+      {/* Mobile dropdown. `inert` while closed: it is only clipped, so its links
+          would otherwise still take keyboard focus. */}
       <div
-        className={`overflow-hidden transition-all duration-300 md:hidden ${
+        id="mobile-menu"
+        inert={!menuOpen}
+        className={`overflow-hidden transition-all duration-300 lg:hidden ${
           menuOpen ? 'max-h-screen' : 'max-h-0'
         }`}
       >
         <div className="border-t border-[var(--warm-tan)]/30 bg-[var(--warm-white)]/95 backdrop-blur-md">
-          <div className="flex flex-col gap-4 px-6 py-5">
+          <div className="flex flex-col px-6 py-3">
             {navLinks.map(({ href, key }) => {
               const isActive = pathname === href || pathname.startsWith(href + '/');
               return (
@@ -150,7 +154,7 @@ export default function Nav() {
                   key={href}
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className={`text-sm transition-colors ${
+                  className={`py-2.5 text-base transition-colors ${
                     isActive
                       ? 'font-semibold text-[var(--forest)]'
                       : 'text-[var(--charcoal)]/70'
@@ -162,13 +166,13 @@ export default function Nav() {
             })}
 
             {/* Locale switcher (mobile) */}
-            <div className="flex items-center gap-3 border-t border-[var(--warm-tan)]/30 pt-4">
+            <div className="mt-2 flex items-center gap-2 border-t border-[var(--warm-tan)]/30 pt-3">
               {routing.locales.map((loc) => (
                 <button
                   key={loc}
                   onClick={() => { switchLocale(loc); setMenuOpen(false); }}
                   aria-current={locale === loc ? 'true' : undefined}
-                  className={`text-xs font-medium uppercase transition-colors hover:text-[var(--forest)] ${
+                  className={`px-2 py-2 text-sm font-medium uppercase transition-colors hover:text-[var(--forest)] ${
                     locale === loc
                       ? 'font-bold text-[var(--forest)]'
                       : 'text-[var(--charcoal)]/70'

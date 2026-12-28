@@ -36,7 +36,7 @@ export default function ToolsGrid() {
           <h2 className="font-heading text-3xl font-semibold text-[var(--charcoal)] md:text-4xl">
             {t('heading')}
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-[var(--charcoal)]/60">
+          <p className="mx-auto mt-3 max-w-xl text-base text-[var(--charcoal)]/75">
             {t('subtitle')}
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function ToolsGrid() {
             >
               <div className="flex items-start justify-between">
                 <span className="text-3xl">📊</span>
-                <span className="translate-x-0 text-[var(--warm-white)]/50 transition-transform duration-300 group-hover:translate-x-1.5">
+                <span className="translate-x-0 text-[var(--warm-white)]/70 transition-transform duration-300 group-hover:translate-x-1.5">
                   →
                 </span>
               </div>
@@ -70,18 +70,19 @@ export default function ToolsGrid() {
             </Link>
           </div>
 
-          {/* Four smaller cards — 2×2 grid */}
+          {/* Smaller cards — 2×2 grid, with the product analyses across the full width */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
             {[
+              { href: '/analyse-produits', icon: '🔍', titleKey: 'analyses_title', descKey: 'analyses_desc', delay: '150ms', wide: true },
               { href: '/strategies', icon: '🌍', titleKey: 'strategies_title', descKey: 'strategies_desc', delay: '200ms' },
               { href: '/brokers',    icon: '🏦', titleKey: 'brokers_title',    descKey: 'brokers_desc',    delay: '300ms' },
               { href: '/comprendre', icon: '📖', titleKey: 'understand_title', descKey: 'understand_desc', delay: '400ms' },
               { href: '/questions',  icon: '💬', titleKey: 'questions_title',  descKey: 'questions_desc',  delay: '500ms' },
-            ].map(({ href, icon, titleKey, descKey, delay }) => (
+            ].map(({ href, icon, titleKey, descKey, delay, wide }) => (
               <div
                 key={href}
-                className={`transition-all duration-700 ${
+                className={`transition-all duration-700 ${wide ? 'sm:col-span-2' : ''} ${
                   visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
                 style={{ transitionDelay: visible ? delay : '0ms' }}
@@ -92,14 +93,14 @@ export default function ToolsGrid() {
                 >
                   <div className="flex items-start justify-between">
                     <span className="text-3xl">{icon}</span>
-                    <span className="translate-x-0 text-[var(--charcoal)]/30 transition-transform duration-300 group-hover:translate-x-1.5">
+                    <span className="translate-x-0 text-[var(--charcoal)]/70 transition-transform duration-300 group-hover:translate-x-1.5">
                       →
                     </span>
                   </div>
                   <h3 className="mt-5 font-heading text-lg font-semibold text-[var(--charcoal)]">
                     {t(titleKey as Parameters<typeof t>[0])}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/60">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal)]/75">
                     {t(descKey as Parameters<typeof t>[0])}
                   </p>
                 </Link>

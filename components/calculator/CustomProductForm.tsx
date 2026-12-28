@@ -79,9 +79,9 @@ const ADVANCED_KEYS: (keyof FormState)[] = [
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div>
-      <label className="mb-1 block min-h-[40px] text-xs font-medium text-[var(--charcoal)]/55">{label}</label>
+      <label className="mb-1 block min-h-[40px] text-xs font-medium text-[var(--charcoal)]/70">{label}</label>
       {children}
-      {hint && <p className="mt-0.5 text-[10px] leading-snug text-[var(--charcoal)]/35">{hint}</p>}
+      {hint && <p className="mt-0.5 text-[11px] leading-snug text-[var(--charcoal)]/70">{hint}</p>}
     </div>
   );
 }
@@ -104,7 +104,7 @@ function NumInput({
         className="w-full rounded-lg border border-[var(--warm-tan)] bg-[var(--warm-white)]
           px-2 py-1.5 text-right text-sm focus:outline-none focus:ring-1 focus:ring-[var(--forest)]"
       />
-      <span className="flex-shrink-0 text-xs text-[var(--charcoal)]/40">{suffix}</span>
+      <span className="flex-shrink-0 text-xs text-[var(--charcoal)]/70">{suffix}</span>
     </div>
   );
 }
@@ -121,7 +121,7 @@ function Section({
         type="button"
         onClick={() => onToggle(id)}
         className="flex w-full items-center justify-between px-3 py-2 text-left
-          text-xs font-semibold text-[var(--charcoal)]/65 transition-colors hover:bg-[var(--warm-cream)]"
+          text-xs font-semibold text-[var(--charcoal)]/75 transition-colors hover:bg-[var(--warm-cream)]"
       >
         {title}
         <svg
@@ -331,7 +331,7 @@ export default function CustomProductForm({
       <div className="mb-1 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <p className="text-sm font-semibold text-[var(--charcoal)]">{t('custom_create_title')}</p>
-          <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none text-amber-700">
+          <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase leading-none text-amber-700">
             Beta
           </span>
         </div>
@@ -344,7 +344,7 @@ export default function CustomProductForm({
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 formMode === m
                   ? 'bg-[var(--forest)] text-white'
-                  : 'text-[var(--charcoal)]/55 hover:text-[var(--charcoal)]'
+                  : 'text-[var(--charcoal)]/70 hover:text-[var(--charcoal)]'
               }`}
             >
               {m === 'simple' ? t('custom_mode_simple') : t('custom_mode_advanced')}
@@ -352,7 +352,7 @@ export default function CustomProductForm({
           ))}
         </div>
       </div>
-      <p className="mb-4 text-[10px] leading-snug text-[var(--charcoal)]/40">
+      <p className="mb-4 text-[11px] leading-snug text-[var(--charcoal)]/70">
         {t('custom_disclaimer')}
       </p>
 
@@ -372,7 +372,7 @@ export default function CustomProductForm({
 
       {/* Catégorie */}
       <div className="mb-4">
-        <p className="mb-2 text-xs font-medium text-[var(--charcoal)]/55">{t('custom_category')} *</p>
+        <p className="mb-2 text-xs font-medium text-[var(--charcoal)]/70">{t('custom_category')} *</p>
         <div className="grid grid-cols-3 gap-1.5">
           {CAT_DEFS.map(({ key, icon, labelKey }) => (
             <button
@@ -404,7 +404,7 @@ export default function CustomProductForm({
               max="30"
             />
             {rateError && (
-              <p className="mt-0.5 text-[10px] text-red-500">{t('custom_rate_error')}</p>
+              <p className="mt-0.5 text-[11px] text-red-700">{t('custom_rate_error')}</p>
             )}
           </Field>
           {showAnnualFee && (
@@ -547,7 +547,7 @@ export default function CustomProductForm({
                 className="w-full resize-none rounded-lg border border-[var(--warm-tan)] bg-[var(--warm-white)]
                   px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--forest)]"
               />
-              <p className="mt-0.5 text-right text-[10px] text-[var(--charcoal)]/30">
+              <p className="mt-0.5 text-right text-[11px] text-[var(--charcoal)]/70">
                 {form.warningNote.length}/200
               </p>
             </Field>
@@ -557,7 +557,7 @@ export default function CustomProductForm({
 
       {/* Couleur */}
       <div className="mb-4 mt-4">
-        <p className="mb-2 text-xs font-medium text-[var(--charcoal)]/55">{t('custom_color')}</p>
+        <p className="mb-2 text-xs font-medium text-[var(--charcoal)]/70">{t('custom_color')}</p>
         <div className="flex gap-1.5">
           {SWATCHES.map(color => (
             <button
@@ -579,7 +579,7 @@ export default function CustomProductForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg px-4 py-2 text-sm text-[var(--charcoal)]/55
+          className="rounded-lg px-4 py-2 text-sm text-[var(--charcoal)]/70
             transition-colors hover:text-[var(--charcoal)]"
         >
           {t('custom_cancel')}
