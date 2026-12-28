@@ -29,6 +29,11 @@ const SOURCES = {
     title: { fr: 'Taxe sur les opérations de bourse', nl: 'Taks op de beursverrichtingen (in het Frans)', en: 'Stock exchange tax (in French)' },
     href: 'https://finances.belgium.be/fr/experts_partenaires/investisseurs/taxe-sur-les-operations-de-bourse',
   },
+  fsmaRegister: {
+    publisher: 'FSMA',
+    title: { fr: 'Fonds étrangers enregistrés en Belgique (PDF)', nl: 'In België geregistreerde buitenlandse fondsen (PDF, in het Frans)', en: 'Foreign funds registered in Belgium (PDF, in French)' },
+    href: 'https://www.fsma.be/sites/default/files/media/files/replacement_files/ccp2_li_FR.pdf',
+  },
   tact: {
     publisher: 'KBC',
     title: { fr: 'Taxe annuelle sur les comptes-titres', nl: 'Jaarlijkse taks op effectenrekeningen (in het Frans)', en: 'Annual securities account tax (in French)' },
@@ -118,7 +123,7 @@ type SourceId = keyof typeof SOURCES;
 /** Sources shown at the foot of each page, keyed by path below the locale. */
 const PAGE_SOURCES: Record<string, SourceId[]> = {
   '/comprendre/etf': ['inflation', 'activeFunds', 'indexReturns'],
-  '/comprendre/fiscalite': ['cgt', 'tob', 'savingsTax', 'pension', 'tact'],
+  '/comprendre/fiscalite': ['cgt', 'tob', 'fsmaRegister', 'savingsTax', 'pension', 'tact'],
   '/comprendre/produits-bancaires': ['savingsTax', 'pension', 'ecbRates', 'estr', 'activeFunds'],
   '/ressources/declarer-compte-etranger': ['foreignAccounts', 'foreignAccountsTax', 'cgt'],
   '/analyse-produits/nn-strategy': ['activeFunds'],

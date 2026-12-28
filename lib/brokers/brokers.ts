@@ -108,7 +108,7 @@ export const BROKERS: Broker[] = [
       cgtAuto: true,
     },
     protectionCash: '€100 000 🇩🇪',
-    pros: ['trade_republic_pro_0', 'common_taxes_auto', 'trade_republic_pro_1'],
+    pros: ['trade_republic_pro_0', 'trade_republic_pro_2', 'common_taxes_auto', 'trade_republic_pro_1'],
     cons: ['trade_republic_con_0', 'trade_republic_con_1'],
     idealFor: 'trade_republic_ideal',
     warningNote: 'trade_republic_warning',
@@ -122,7 +122,7 @@ export const BROKERS: Broker[] = [
     id: 'saxo',
     name: 'Saxo Bank',
     tagline: 'saxo_tagline',
-    tier: 'recommended',
+    tier: 'situational',
     regulatedIn: 'regulated_be',
     fees: {
       fixedFeePerTrade: '—',
@@ -139,7 +139,7 @@ export const BROKERS: Broker[] = [
     },
     protectionCash: '€100 000 🇩🇰',
     pros: ['saxo_pro_0', 'common_taxes_auto'],
-    cons: ['saxo_con_2', 'saxo_con_0', 'saxo_con_1'],
+    cons: ['saxo_con_3', 'saxo_con_2', 'saxo_con_1', 'saxo_con_0'],
     idealFor: 'saxo_ideal',
     warningNote: 'saxo_protection_note',
     feeStory: [
@@ -151,7 +151,7 @@ export const BROKERS: Broker[] = [
     id: 'ing',
     name: 'ING Belgique',
     tagline: 'ing_tagline',
-    tier: 'recommended',
+    tier: 'situational',
     regulatedIn: 'regulated_be',
     fees: {
       fixedFeePerTrade: '—',
@@ -210,7 +210,7 @@ export const BROKERS: Broker[] = [
     id: 'rebel',
     name: 'Re=Bel',
     tagline: 'rebel_tagline',
-    tier: 'recommended',
+    tier: 'situational',
     regulatedIn: 'regulated_be',
     fees: {
       fixedFeePerTrade: '€1,00',

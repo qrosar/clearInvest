@@ -10,8 +10,8 @@ import { asDynamic, type DynamicTranslator } from '@/lib/i18n/dynamicKeys';
 
 // Explicit display order, grouped by tier
 const DISPLAY_ORDER = [
-  'medirect', 'trade_republic', 'saxo', 'ing', 'rebel',            // recommended
-  'bolero', 'degiro', 'mexem', 'keytrade', 'bux',                  // situational
+  'medirect', 'trade_republic',                                    // recommended
+  'rebel', 'ing', 'saxo', 'bolero', 'degiro', 'mexem', 'keytrade', 'bux',  // situational
   'ibkr', 'revolut',                                               // not_recommended
   'robinhood',                                                     // avoid
 ];
