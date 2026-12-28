@@ -27,7 +27,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '': '2026-12-28',
   '/strategies': '2026-12-28',
   '/calculateur': '2026-12-28',
-  '/brokers': '2026-10-04',
+  '/brokers': '2026-12-28',
   '/questions': '2026-10-13',
   '/comprendre': '2026-05-01',
   '/comprendre/etf': '2026-12-28',
