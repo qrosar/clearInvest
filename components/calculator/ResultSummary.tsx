@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Tooltip from '@/components/ui/Tooltip';
 import type { Product } from '@/lib/calculator/products';
-import { formatEuro, inTodaysEuros, ASSUMED_INFLATION, type TaxBreakdown, type DividendBreakdown } from '@/lib/calculator/compute';
+import { formatEuro, type TaxBreakdown, type DividendBreakdown } from '@/lib/calculator/compute';
 import { asDynamic } from '@/lib/i18n/dynamicKeys';
 
 interface SummaryEntry {
@@ -224,12 +224,6 @@ function ResultCard({
         </p>
         <p className="mt-1 font-heading text-2xl font-bold leading-none text-[var(--charcoal)]">
           {formatEuro(sd.finalValueAfterTax)}
-        </p>
-        <p className="mt-1.5 text-xs leading-snug text-[var(--charcoal)]/70">
-          {t('final_value_real', {
-            amount: formatEuro(inTodaysEuros(sd.finalValueAfterTax, years)),
-            rate: formatPct(ASSUMED_INFLATION),
-          })}
         </p>
 
         {div && (
