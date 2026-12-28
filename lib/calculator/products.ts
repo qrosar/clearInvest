@@ -15,7 +15,7 @@ export interface TaxConfig {
   capitalGainsTax?: number;            // CGT rate (10% for Belgian equity ETFs)
   capitalGainsExemption?: number;      // CGT annual exemption in EUR
   interestTax?: number;                // tax on savings interest above exemption; applied to gross rate
-  interestExemption?: number;          // annual interest exemption in EUR (1020 for regulated savings; 0 for term deposits)
+  interestExemption?: number;          // annual interest exemption in EUR (1020 for regulated savings, taxed at 15% above it; 0 for term deposits, taxed at 30%)
   pensionTax?: number;                 // lump tax at end (pilier 3: 8%)
   premiumTax?: number;                 // Belgian government tax on every insurance deposit (2%)
   branche21WithholdingTax?: number;    // 30% withholding on fictive return if sold before branche21MinYears
@@ -38,7 +38,7 @@ export interface Product {
   bondAllocation?: number;          // fraction of portfolio in bonds (0–1); drives Reynders vs CGT split
   rateEditable: boolean;
   color: string;
-  description: string;                 // i18n key (data.products.[id].description)
+  description?: string;                // free text, custom products only (not displayed)
   taxConfig?: TaxConfig;
   /** Hard legal cap on monthly contribution (show warning if exceeded) */
   monthlyContributionCap?: number;
@@ -61,7 +61,7 @@ const ETF_PRODUCTS: Product[] = STRATEGIES.map(s => {
   let taxConfig: TaxConfig;
   if (hasDistributing) {
     // Distributing equity ETF: TOB 0.12%, 30% précompte on dividends, CGT 10% on gains above €10k
-    taxConfig = { tob: 0.0012, dividendTax: 0.30, dividendYield: 0.04, annualFee: weightedTer, capitalGainsTax: 0.10, capitalGainsExemption: 10000 };
+    taxConfig = { tob: 0.0012, dividendTax: 0.30, dividendYield: 0.026, annualFee: weightedTer, capitalGainsTax: 0.10, capitalGainsExemption: 10000 };
   } else {
     // Accumulating equity ETF: TOB 0.12%, CGT 10% on gains above €10k (Belgium, effective 1 Jan 2026)
     taxConfig = { tob: 0.0012, annualFee: weightedTer, capitalGainsTax: 0.10, capitalGainsExemption: 10000 };
@@ -75,7 +75,6 @@ const ETF_PRODUCTS: Product[] = STRATEGIES.map(s => {
     defaultRate: s.historicalReturn,
     rateEditable: true,
     color: s.color,
-    description: s.tagline,
     taxConfig,
   };
 });
@@ -88,13 +87,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Belfius',
-    defaultRate: 0.0280,
-    baseRate: 0.0130,
+    defaultRate: 0.0333,
+    baseRate: 0.0183,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#7a5ab8',
-    description: 'data.products.savings-belfius-flow.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
+    monthlyContributionCap: 600,
+    contributionCapNote: "p_savings_cap_600_note",
   },
   {
     id: 'savings-argenta',
@@ -102,13 +102,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Argenta',
-    defaultRate: 0.0260,
-    baseRate: 0.0110,
+    defaultRate: 0.0315,
+    baseRate: 0.0165,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#5a8c4a',
-    description: 'data.products.savings-argenta.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
+    monthlyContributionCap: 500,
+    contributionCapNote: "p_savings_cap_500_note",
   },
   {
     id: 'savings-ing-tempo',
@@ -116,15 +117,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'ING',
-    defaultRate: 0.0225,
-    baseRate: 0.0075,
+    defaultRate: 0.0310,
+    baseRate: 0.0160,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#c87c3a',
-    description: 'data.products.savings-ing-tempo.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
     monthlyContributionCap: 500,
-    contributionCapNote: "p_savings_ing_tempo_cap_note",
+    contributionCapNote: "p_savings_cap_500_note",
   },
   {
     id: 'savings-kbc',
@@ -132,13 +132,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'KBC',
-    defaultRate: 0.0225,
-    baseRate: 0.0075,
+    defaultRate: 0.0315,
+    baseRate: 0.0165,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#1a5fa8',
-    description: 'data.products.savings-kbc.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
+    monthlyContributionCap: 500,
+    contributionCapNote: "p_savings_cap_500_note",
   },
   {
     id: 'savings-vdk',
@@ -146,15 +147,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'vdk banque',
-    defaultRate: 0.0285,
-    baseRate: 0.0135,
+    defaultRate: 0.0317,
+    baseRate: 0.0167,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#2a8a7a',
-    description: 'data.products.savings-vdk.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
     monthlyContributionCap: 500,
-    contributionCapNote: "p_savings_vdk_cap_note",
+    contributionCapNote: "p_savings_cap_500_note",
   },
   {
     id: 'savings-crelan',
@@ -162,13 +162,14 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Crelan',
-    defaultRate: 0.0200,
-    baseRate: 0.0050,
+    defaultRate: 0.0300,
+    baseRate: 0.0150,
     loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#c04a28',
-    description: 'data.products.savings-crelan.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
+    monthlyContributionCap: 500,
+    contributionCapNote: "p_savings_cap_500_note",
   },
   {
     id: 'savings-keytrade',
@@ -176,13 +177,12 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Keytrade',
-    defaultRate: 0.0160,
-    baseRate: 0.0030,
-    loyaltyRate: 0.0130,
+    defaultRate: 0.0200,
+    baseRate: 0.0050,
+    loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#2a6a9a',
-    description: 'data.products.savings-keytrade.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
   },
   {
     id: 'savings-medirect',
@@ -190,98 +190,46 @@ const BANK_PRODUCTS: Product[] = [
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'MeDirect',
-    defaultRate: 0.0160,
+    defaultRate: 0.0170,
     baseRate: 0.0020,
-    loyaltyRate: 0.0140,
+    loyaltyRate: 0.0150,
     rateEditable: true,
     color: '#4a7a5a',
-    description: 'data.products.savings-medirect.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 1020 },
+    taxConfig: { interestTax: 0.15, interestExemption: 1020 },
   },
 
-  // ── Bons de caisse / Comptes à terme ──────────────────────────────────────
+  // ── Comptes à terme (KBC and Argenta no longer sell bons de caisse, Oct 2026)
   {
-    id: 'bon-caisse-kbc-1yr',
-    name: 'data.products.bon-caisse-kbc-1yr.name',
-    category: 'bank',
-    subcategory: 'bank-common',
-    provider: 'KBC',
-    defaultRate: 0.0294,
-    rateEditable: true,
-    color: '#2d7dd2',
-    description: 'data.products.bon-caisse-kbc-1yr.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
-  },
-  {
-    id: 'bon-caisse-kbc-3yr',
-    name: 'data.products.bon-caisse-kbc-3yr.name',
-    category: 'bank',
-    subcategory: 'bank-common',
-    provider: 'KBC',
-    defaultRate: 0.0364,
-    rateEditable: true,
-    color: '#1d5ca2',
-    description: 'data.products.bon-caisse-kbc-3yr.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
-  },
-  {
-    id: 'bon-caisse-kbc-5yr',
-    name: 'data.products.bon-caisse-kbc-5yr.name',
-    category: 'bank',
-    subcategory: 'bank-common',
-    provider: 'KBC',
-    defaultRate: 0.0374,
-    rateEditable: true,
-    color: '#0d4c82',
-    description: 'data.products.bon-caisse-kbc-5yr.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
-  },
-  {
-    id: 'bon-caisse-argenta-1yr',
-    name: 'data.products.bon-caisse-argenta-1yr.name',
+    id: 'depot-terme-argenta-1yr',
+    name: 'data.products.depot-terme-argenta-1yr.name',
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Argenta',
-    defaultRate: 0.0210,
+    defaultRate: 0.0320,
     rateEditable: true,
     color: '#5fa832',
-    description: 'data.products.bon-caisse-argenta-1yr.description',
     taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
   },
   {
-    id: 'bon-caisse-argenta-5yr',
-    name: 'data.products.bon-caisse-argenta-5yr.name',
+    id: 'depot-terme-argenta-5yr',
+    name: 'data.products.depot-terme-argenta-5yr.name',
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Argenta',
-    defaultRate: 0.0245,
+    defaultRate: 0.0360,
     rateEditable: true,
     color: '#3d8810',
-    description: 'data.products.bon-caisse-argenta-5yr.description',
     taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
   },
   {
-    id: 'bon-caisse-ing-1yr',
-    name: 'data.products.bon-caisse-ing-1yr.name',
-    category: 'bank',
-    subcategory: 'bank-common',
-    provider: 'ING',
-    defaultRate: 0.0220,
-    rateEditable: true,
-    color: '#d4700a',
-    description: 'data.products.bon-caisse-ing-1yr.description',
-    taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
-  },
-  {
-    id: 'bon-caisse-beobank-1yr',
-    name: 'data.products.bon-caisse-beobank-1yr.name',
+    id: 'depot-terme-beobank-1yr',
+    name: 'data.products.depot-terme-beobank-1yr.name',
     category: 'bank',
     subcategory: 'bank-common',
     provider: 'Beobank',
-    defaultRate: 0.0310,
+    defaultRate: 0.0300,
     rateEditable: true,
     color: '#7a4a8a',
-    description: 'data.products.bon-caisse-beobank-1yr.description',
     taxConfig: { interestTax: 0.30, interestExemption: 0, tob: 0, entryFee: 0 },
   },
 
@@ -295,7 +243,6 @@ const BANK_PRODUCTS: Product[] = [
     defaultRate: 0.031,
     rateEditable: true,
     color: '#e8a94a',
-    description: 'data.products.branche21.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.03,
@@ -316,7 +263,6 @@ const BANK_PRODUCTS: Product[] = [
     defaultRate: 0.029,
     rateEditable: true,
     color: '#c86820',
-    description: 'data.products.branche21-ethias-9yr.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0,
@@ -333,13 +279,12 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'Ethias',
-    defaultRate: 0.023,
+    defaultRate: 0.029,
     rateEditable: true,
     color: '#b05818',
-    description: 'data.products.branche21-ethias-3yr.description',
     taxConfig: {
       premiumTax: 0.02,
-      entryFee: 0,
+      entryFee: 0.004,
       tob: 0,
       tobOnSale: 0,
       branche21WithholdingTax: 0.30,
@@ -356,7 +301,6 @@ const BANK_PRODUCTS: Product[] = [
     defaultRate: 0.0310,
     rateEditable: true,
     color: '#1a4a8a',
-    description: 'data.products.bnp-future-invest-bon.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.02,
@@ -376,7 +320,6 @@ const BANK_PRODUCTS: Product[] = [
     defaultRate: 0.0250,
     rateEditable: true,
     color: '#4a3a7a',
-    description: 'data.products.beobank-invest-21.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.025,
@@ -400,7 +343,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0153,
     rateEditable: true,
     color: '#4a6eb8',
-    description: 'data.products.pension-kbc-pricos.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.02, annualFee: 0.0153 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -416,7 +358,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0149,
     rateEditable: true,
     color: '#6a4a7e',
-    description: 'data.products.pension-belfius-equities.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.03, annualFee: 0.0149 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -432,7 +373,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0125,
     rateEditable: true,
     color: '#3a5a9e',
-    description: 'data.products.pension-bnp-growth.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.03, annualFee: 0.0125 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -449,7 +389,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0.4,
     rateEditable: true,
     color: '#9e3a2a',
-    description: 'data.products.pension-ing-star.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.03, annualFee: 0.0128 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -465,7 +404,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0144,
     rateEditable: true,
     color: '#3a7a4a',
-    description: 'data.products.pension-argenta.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.00, annualFee: 0.0144 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -481,7 +419,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0150,
     rateEditable: true,
     color: '#2a6a7a',
-    description: 'data.products.pension-vdk.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.02, annualFee: 0.0150 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -497,7 +434,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0150,
     rateEditable: true,
     color: '#9a4a28',
-    description: 'data.products.pension-crelan.description',
     taxConfig: { pensionTax: 0.08, upfrontTaxRelief: 0.30, upfrontTaxReliefCap: 1050, entryFee: 0.03, annualFee: 0.0150 },
     monthlyContributionCap: 112.5,
     contributionCapNote: "p_pension_cap_note",
@@ -516,7 +452,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#2a4a7a',
-    description: 'data.products.fonds-bnp-equity-world.description',
     warningNote: "p_fonds_bnp_warning",
     taxConfig: {
       capitalGainsTax: 0.10,
@@ -540,7 +475,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#6a2a5a',
-    description: 'data.products.fonds-belfius-equity-world.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -563,7 +497,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#5a3a8a',
-    description: 'data.products.fonds-axa-belgium-equity.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -586,7 +519,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0.25,
     rateEditable: true,
     color: '#7a6a5a',
-    description: 'data.products.fonds-nagelmackers-growth.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -610,7 +542,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0.40,
     rateEditable: true,
     color: '#9e4a2a',
-    description: 'data.products.fonds-ing-star-active.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -634,7 +565,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#6a3a7a',
-    description: 'data.products.fonds-beobank-equities.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -660,7 +590,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0170,
     rateEditable: true,
     color: '#1a5a4a',
-    description: 'data.products.branche23-ag-fund-plus.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.025,
@@ -684,7 +613,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0220,
     rateEditable: true,
     color: '#4a8a5a',
-    description: 'data.products.branche23-baloise-invest.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.035,
@@ -707,7 +635,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0150,
     rateEditable: true,
     color: '#2a4a6a',
-    description: 'data.products.branche23-nn-strategy.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.01,
@@ -730,7 +657,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0140,
     rateEditable: true,
     color: '#5a4a7a',
-    description: 'data.products.branche23-axa-index4p.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.01,
@@ -753,7 +679,6 @@ const BANK_PRODUCTS: Product[] = [
     ter: 0.0254,
     rateEditable: true,
     color: '#8a5a4a',
-    description: 'data.products.branche23-vivium-selection.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.0254,
@@ -779,7 +704,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#3a5a8a',
-    description: 'data.products.fonds-bnp-comfort-equity.description',
     warningNote: "p_fonds_bnp_warning",
     taxConfig: {
       capitalGainsTax: 0.10,
@@ -803,7 +727,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#5a3a4a',
-    description: 'data.products.fonds-carmignac-investissement.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -826,7 +749,6 @@ const BANK_PRODUCTS: Product[] = [
     bondAllocation: 0,
     rateEditable: true,
     color: '#8a4a4a',
-    description: 'data.products.fonds-crelan-opportunities.description',
     taxConfig: {
       capitalGainsTax: 0.10,
       capitalGainsExemption: 10000,
@@ -845,10 +767,9 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'AG Insurance',
-    defaultRate: 0.0280,
+    defaultRate: 0.0300,
     rateEditable: true,
     color: '#8a6a2a',
-    description: 'data.products.branche21-ag-safe-plus.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.01,
@@ -865,10 +786,9 @@ const BANK_PRODUCTS: Product[] = [
     category: 'branche21',
     subcategory: 'bank-specific',
     provider: 'Belfius Insurance',
-    defaultRate: 0.0268,
+    defaultRate: 0.0313,
     rateEditable: true,
     color: '#5a4a6a',
-    description: 'data.products.branche21-belfius-capital-safe.description',
     taxConfig: {
       premiumTax: 0.02,
       entryFee: 0.025,
