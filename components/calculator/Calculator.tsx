@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { PRODUCTS, type Product } from '@/lib/calculator/products';
+import { DEFAULT_COMPARISON, PRODUCTS, type Product } from '@/lib/calculator/products';
 import { computeGrowth, formatEuro, type TaxBreakdown, type DividendBreakdown } from '@/lib/calculator/compute';
 import ProductSelector from './ProductSelector';
 import ResultSummary from './ResultSummary';
@@ -12,10 +12,6 @@ import NumberField from './NumberField';
 
 const MIN_YEARS = 1;
 const MAX_YEARS = 60;
-
-// What a visitor sees before choosing anything: the default ETF strategy next to
-// one of the best-paying regulated savings accounts.
-const DEFAULT_COMPARISON = ['tout-en-un', 'savings-belfius-flow'];
 
 // Recharts must not render server-side (uses DOM APIs)
 const ResultChart = dynamic(() => import('./ResultChart'), { ssr: false });

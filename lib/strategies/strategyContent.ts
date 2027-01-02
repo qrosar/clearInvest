@@ -127,7 +127,7 @@ export const STRATEGY_CONTENT: Record<string, StrategyContent> = {
   },
 
   'tout-en-un': {
-    numberOfSecurities: 9000,
+    numberOfSecurities: 8000,
     hasReynders: false,
     hasDistributing: false,
     whyPoints: [
@@ -137,17 +137,6 @@ export const STRATEGY_CONTENT: Record<string, StrategyContent> = {
       'data.strategies.tout-en-un.why_3',
     ],
     alternatives: [
-      {
-        ticker: 'WEBN',
-        isin: 'IE0003XJA0J9',
-        name: 'Amundi Prime All Country World UCITS ETF Acc',
-        ter: 0.07,
-        tob: 0.0012,
-        accumulating: true,
-        pros: ['data.strategies.tout-en-un.alt_0_pro_0', 'data.strategies.tout-en-un.alt_0_pro_1', 'data.strategies.tout-en-un.alt_0_pro_2'],
-        cons: ['data.strategies.tout-en-un.alt_0_con_0', 'data.strategies.tout-en-un.alt_0_con_1', 'data.strategies.tout-en-un.alt_0_con_2', 'data.strategies.tout-en-un.alt_0_con_3', 'data.strategies.tout-en-un.alt_0_con_4'],
-        verdict: 'data.strategies.tout-en-un.alt_0_verdict',
-      },
       {
         ticker: 'IWDA + EMIM',
         isin: 'IE00B4L5Y983 + IE00BKM4GZ66',

@@ -10,6 +10,8 @@ import { asDynamic, type DynamicTranslator } from '@/lib/i18n/dynamicKeys';
 interface Props {
   strategy: Strategy;
   content: StrategyContent | null;
+  /** Extra section for one strategy, rendered by the route on the server */
+  comparison?: React.ReactNode;
 }
 
 function Badge({ children, className }: { children: React.ReactNode; className: string }) {
@@ -127,7 +129,7 @@ function AlternativeCard({ alt, t, tsDyn, tdDyn }: {
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
-export default function StrategyDetail({ strategy, content }: Props) {
+export default function StrategyDetail({ strategy, content, comparison }: Props) {
   const locale = useLocale();
   const t = useTranslations('strategyDetail');
   const tDyn = asDynamic(t);
@@ -293,6 +295,8 @@ export default function StrategyDetail({ strategy, content }: Props) {
           ))}
         </div>
       </section>
+
+      {comparison}
 
       {/* ── Historical returns ── */}
       <section className="mb-10">

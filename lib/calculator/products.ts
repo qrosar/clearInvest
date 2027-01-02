@@ -52,6 +52,10 @@ export interface Product {
   ter?: number;
 }
 
+// What a visitor sees before choosing anything: the default ETF strategy next to
+// one of the best-paying regulated savings accounts.
+export const DEFAULT_COMPARISON = ['tout-en-un', 'savings-belfius-flow'];
+
 const ETF_PRODUCTS: Product[] = STRATEGIES.map(s => {
   const hasDistributing = s.etfs.some(e => !e.accumulating);
   // Weighted average TER in fraction form (e.g. 0.0020 = 0.20%)

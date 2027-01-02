@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { STRATEGIES } from './strategies';
 import { STRATEGY_CONTENT } from './strategyContent';
+import { IMIE, WEBN, feeGapExample } from './webnVsImie';
 
 /**
  * Accumulating funds registered in Belgium pay 1.32% TOB instead of 0.12%.
@@ -30,11 +31,31 @@ describe('TOB rates', () => {
     }
   });
 
+  it('match the FSMA register in the WEBN vs IMIE comparison', () => {
+    for (const fund of [WEBN, IMIE]) {
+      expect(REGISTERED_IN_BELGIUM.has(fund.isin)).toBe(false);
+      expect(fund.tob).toBe(0.0012);
+    }
+  });
+
   it('never recommend a registered accumulating fund as a core holding at 0.12%', () => {
     for (const strategy of STRATEGIES) {
       for (const etf of strategy.etfs) {
         expect(etf.accumulating && REGISTERED_IN_BELGIUM.has(etf.isin)).toBe(false);
       }
     }
+  });
+});
+
+describe('WEBN vs IMIE', () => {
+  it('describes the same IMIE fund as the All-in-one strategy', () => {
+    const [etf] = STRATEGIES.find(s => s.id === 'tout-en-un')!.etfs;
+    expect(IMIE).toMatchObject({ isin: etf.isin, name: etf.name, ter: etf.ter });
+  });
+
+  it('quotes a fee gap in favour of the cheaper fund', () => {
+    const { gap, withImie } = feeGapExample();
+    expect(gap).toBeGreaterThan(0);
+    expect(gap / withImie).toBeLessThan(0.05);
   });
 });
